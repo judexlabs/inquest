@@ -20,9 +20,9 @@ function readNumericConst(source: string, name: string): number {
 }
 
 describe('INQUEST_SITE_DATA', () => {
-  it('wires mcpVersion and all 16 mcpTools directly from packages/mcp', () => {
+  it('wires mcpVersion and all 18 mcpTools directly from packages/mcp', () => {
     expect(INQUEST_SITE_DATA.mcpVersion).toBe(mcpPackageJson.version);
-    expect(INQUEST_SITE_DATA.mcpTools).toHaveLength(16);
+    expect(INQUEST_SITE_DATA.mcpTools).toHaveLength(18);
 
     const actualNames = INQUEST_SITE_DATA.mcpTools.map((tool) => tool.name).toSorted();
     const expectedNames = bootstrapToolsJson.map((tool) => tool.name).toSorted();
@@ -38,9 +38,15 @@ describe('INQUEST_SITE_DATA', () => {
   });
 
   it('wires public extension metadata counts and Chrome Web Store status from inquest-extension.json', () => {
+    expect(extensionSnapshot.schemaVersion).toBe(2);
+    expect(Object.hasOwn(extensionSnapshot, 'seoGeoChecks')).toBe(false);
     expect(INQUEST_SITE_DATA.rules).toHaveLength(22);
     expect(INQUEST_SITE_DATA.ruleGroups).toEqual(extensionSnapshot.ruleGroups);
-    expect(INQUEST_SITE_DATA.seoGeoChecks).toHaveLength(19);
+    expect(INQUEST_SITE_DATA.seoChecks).toHaveLength(15);
+    expect(INQUEST_SITE_DATA.geoChecks).toHaveLength(15);
+    for (const check of [...INQUEST_SITE_DATA.seoChecks, ...INQUEST_SITE_DATA.geoChecks]) {
+      expect('targets' in check).toBe(false);
+    }
     expect(INQUEST_SITE_DATA.errorCodes).toHaveLength(16);
     expect(INQUEST_SITE_DATA.themePresets).toHaveLength(5);
     expect(INQUEST_SITE_DATA.extensionVersion).toBe(extensionSnapshot.version);

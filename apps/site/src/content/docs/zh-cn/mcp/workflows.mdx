@@ -1,9 +1,9 @@
 ---
 title: MCP Agent 工作流
-description: 面向静默 UI 验证、实时 Element Probe 交接、DesignSpec 契约、Review Notes、SEO/GEO 审计与 Theme Sandbox 预览的多步骤标准工作流。
+description: 面向静默 UI 验证、实时 Element Probe 交接、DesignSpec 契约、Review Notes、SEO 审计、GEO 审计与 Theme Sandbox 预览的多步骤标准工作流。
 ---
 
-标准 `inquest` 技能会将 Agent 的前端检查请求路由至涵盖视觉审计、实时 Probe 交接、主题预览、`design-spec` 契约、`review-notes` 批注处理与 `seo-geo` 验证的多步骤标准工作流。
+标准 `inquest` 技能会将 Agent 的前端检查请求路由至涵盖视觉审计、实时 Probe 交接、主题预览、`design-spec` 契约、`review-notes` 批注处理、`seo-audit` 与 `geo-audit` 验证的多步骤标准工作流。
 
 <Aside type="note" title="浏览器兼容性">
   这些 MCP 工作流面向 **Google Chrome（Manifest V3）** 运行。浏览器内置页面（`chrome://`、`chrome-extension://`、`about:`）将被拦截并返回 `RESTRICTED_PAGE`。
@@ -98,11 +98,12 @@ description: 面向静默 UI 验证、实时 Element Probe 交接、DesignSpec �
 
 </Steps>
 
-## 4. DesignSpec、Review Notes 与 SEO/GEO 闭环
+## 4. DesignSpec、Review Notes、SEO 与 GEO 闭环
 
 - **`design-spec`：** 调用 `inquest_get_design_spec` 查看当前来源是否绑定了 `DesignSpec` 契约，或处于自动 `:root` 基线模式。使用 `inquest_set_design_spec`（从 `spec`、`rawText`、`lockCurrentPage`、`clear` 中四选一）保持 `design-drift/*` 检查与项目令牌一致。
 - **`review-notes`：** 调用 `inquest_get_review_notes({ status: 'open' })` 读取用户在当前路由上固定的批注，在源码中修复并静默复验后，使用 `inquest_resolve_review_notes` 更新处理状态。
-- **`seo-geo`：** 调用 `inquest_run_seo_geo`（配合 `environmentMode: 'auto' | 'dev' | 'prod'`、`pageType: 'auto' | 'article' | 'landing' | 'product'` 与可选 `includeNetworkProbes`）核验 [SEO / GEO 审计](/zh-cn/docs/workflows/seo-geo)中的全部 <UpstreamCount source="inquest-mcp" metric="seoGeoChecks" /> 项确定性检查；后续可调用 `inquest_get_seo_geo_report` 读取缓存结果而无需重复发起网络探测。
+- **`seo-audit`：** 调用 `inquest_run_seo`（配合 `environmentMode: 'auto' | 'dev' | 'prod'`、`pageType: 'auto' | 'article' | 'landing' | 'product'` 与可选 `includeNetworkProbes`）核验 [SEO 审计](/zh-cn/docs/workflows/seo)中的全部 <UpstreamCount source="inquest-mcp" metric="seoChecks" /> 项确定性检查；后续可调用 `inquest_get_seo_report` 读取缓存结果而无需重复发起网络探测。
+- **`geo-audit`：** 调用 `inquest_run_geo`（配合 `environmentMode: 'auto' | 'dev' | 'prod'`、`pageType: 'auto' | 'article' | 'landing' | 'product'` 与可选 `includeNetworkProbes`）核验 [GEO 审计](/zh-cn/docs/workflows/geo)中的全部 <UpstreamCount source="inquest-mcp" metric="geoChecks" /> 项确定性检查；后续可调用 `inquest_get_geo_report` 读取缓存结果而无需重复发起网络探测。
 
 ## 强制 Agent 护栏
 

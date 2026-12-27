@@ -41,8 +41,10 @@ const ALL_TOOL_NAMES = [
   'inquest_set_design_spec',
   'inquest_get_review_notes',
   'inquest_resolve_review_notes',
-  'inquest_run_seo_geo',
-  'inquest_get_seo_geo_report',
+  'inquest_run_seo',
+  'inquest_get_seo_report',
+  'inquest_run_geo',
+  'inquest_get_geo_report',
 ] as const;
 
 const ALL_REFERENCE_PATHS = [
@@ -50,7 +52,8 @@ const ALL_REFERENCE_PATHS = [
   'references/probe-handoff.md',
   'references/theme-sandbox.md',
   'references/design-spec.md',
-  'references/seo-geo-audit.md',
+  'references/seo-audit.md',
+  'references/geo-audit.md',
   'references/setup-troubleshooting.md',
 ] as const;
 
@@ -86,7 +89,7 @@ function parseFrontmatterBlock(content: string) {
 }
 
 describe('plugins/inquest canonical skill, rule, brand assets, and README', () => {
-  it('defines SKILL.md with valid frontmatter, <= 120 lines, 6 reference routes, and all 16 tools', () => {
+  it('defines SKILL.md with valid frontmatter, <= 120 lines, 7 reference routes, and all 18 tools', () => {
     const skillPath = path.join(SKILL_DIR, 'SKILL.md');
     const raw = fs.readFileSync(skillPath, 'utf8');
     const frontmatter = parseFrontmatterBlock(raw);
@@ -112,6 +115,8 @@ describe('plugins/inquest canonical skill, rule, brand assets, and README', () =
     for (const toolName of ALL_TOOL_NAMES) {
       expect(raw).toContain(toolName);
     }
+
+    expect(fs.existsSync(path.join(REFERENCES_DIR, 'seo-geo-audit.md'))).toBe(false);
   });
 
   it('covers all 16 McpErrorCode values in references/setup-troubleshooting.md', () => {
@@ -524,7 +529,16 @@ describe('@judexlabs/inquest-mcp package metadata, DSH patch, and README', () =>
     }>;
 
     expect(Array.isArray(bootstrapTools)).toBe(true);
-    expect(bootstrapTools).toHaveLength(16);
+    expect(bootstrapTools).toHaveLength(18);
+
+    const bootstrapToolNames = bootstrapTools.map((tool) => tool.name);
+
+    expect(bootstrapToolNames).toContain('inquest_run_seo');
+    expect(bootstrapToolNames).toContain('inquest_get_seo_report');
+    expect(bootstrapToolNames).toContain('inquest_run_geo');
+    expect(bootstrapToolNames).toContain('inquest_get_geo_report');
+    expect(bootstrapToolNames).not.toContain('inquest_run_seo_geo');
+    expect(bootstrapToolNames).not.toContain('inquest_get_seo_geo_report');
 
     for (const tool of bootstrapTools) {
       expect(typeof tool.name).toBe('string');
@@ -553,11 +567,17 @@ describe('@judexlabs/inquest-mcp package metadata, DSH patch, and README', () =>
       '@judexlabs/core',
       '@judexlabs/inquest-protocol',
       'evaluateSeoGeo',
+      'evaluateSeo',
+      'evaluateGeo',
       'parseRawHtmlSnapshot',
       'parseRobotsTxt',
       'parseSitemapXml',
       'SEO_GEO_WEIGHTS',
+      'SEO_WEIGHTS',
+      'GEO_WEIGHTS_BY_PAGE_TYPE',
       'SEO_GEO_AI_SYSTEM_PROMPT',
+      'SEO_AI_SYSTEM_PROMPT',
+      'GEO_AI_SYSTEM_PROMPT',
       'inquest.curia.auth',
       'inquest.curia.entitlements',
       'inquest.curia.jwks',

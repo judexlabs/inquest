@@ -1,6 +1,6 @@
 ---
 title: MCP 工具参考
-description: "@judexlabs/inquest-mcp 暴露的全部 16 个 inquest_* MCP 工具的完整 Schema 参考，涵盖参数、默认值、返回值结构与页面影响。"
+description: "@judexlabs/inquest-mcp 暴露的全部 18 个 inquest_* MCP 工具的完整 Schema 参考，涵盖参数、默认值、返回值结构与页面影响。"
 ---
 
 `@judexlabs/inquest-mcp` 通过 stdio MCP 注册了 **<UpstreamCount source="inquest-mcp" metric="mcpTools" />** 个 `inquest_*` 工具。每个工具均支持返回可读的 Markdown、结构化 JSON 或两者兼有（在支持该参数的工具上通过 `format` 控制）。发生错误时，工具会返回 `isError: true`，附带 `[McpErrorCode] <message>` 以及可执行的修复指引。
@@ -27,8 +27,10 @@ description: "@judexlabs/inquest-mcp 暴露的全部 16 个 inquest_* MCP 工具
 | [`inquest_set_design_spec`](#inquest_set_design_spec) | `15s` | 更新站点绑定的 `DesignSpec` 契约 |
 | [`inquest_get_review_notes`](#inquest_get_review_notes) | `15s` | 只读 |
 | [`inquest_resolve_review_notes`](#inquest_resolve_review_notes) | `15s` | 更新当前路由的 Review Notes 状态 |
-| [`inquest_run_seo_geo`](#inquest_run_seo_geo) | `30s` | 可选同源匿名探测；DOM 只读 |
-| [`inquest_get_seo_geo_report`](#inquest_get_seo_geo_report) | `15s` | 只读（读取缓存报告，零网络探测） |
+| [`inquest_run_seo`](#inquest_run_seo) | `30s` | 可选同源匿名探测；DOM 只读 |
+| [`inquest_get_seo_report`](#inquest_get_seo_report) | `15s` | 只读（读取缓存报告，零网络探测） |
+| [`inquest_run_geo`](#inquest_run_geo) | `30s` | 可选同源匿名探测；DOM 只读 |
+| [`inquest_get_geo_report`](#inquest_get_geo_report) | `15s` | 只读（读取缓存报告，零网络探测） |
 
 ## 公共参数
 
@@ -56,7 +58,7 @@ description: "@judexlabs/inquest-mcp 暴露的全部 16 个 inquest_* MCP 工具
   - `tabId`（`number`，可选）
   - `includeAiCritique`（`boolean`，默认 `true`）— 是否包含扩展中已生成的 Stage 3 AI 评审结果。
   - `format`（`'json' | 'markdown' | 'both'`，默认 `'both'`）
-- **返回结构：** `{ state: PageJudgeState, resolvedTab: McpResolvedTab }`，涵盖 `overlayActive`、Probe 固定状态、已缓存的 `verdict` 摘要（`vetoCount`、`warnCount`、`total`）、dossier 就绪状态、design spec 摘要、review notes 摘要、生效中的主题预览状态、AI 评审状态以及可选的 `aiCritique`。
+- **返回结构：** `{ state: PageJudgeState, resolvedTab: McpResolvedTab }`，涵盖 `overlayActive`、Probe 固定状态、已缓存的 `verdict` 摘要（`vetoCount`、`warnCount`、`total`）、dossier 就绪状态、design spec 摘要、review notes 摘要、`seoSummary`、`geoSummary`、生效中的主题预览状态、AI 评审状态以及可选的 `aiCritique`。
 - **页面影响：** 只读。
 - **使用建议：** 在发起新一轮完整审计前，用于快速确认用户是否已固定 Probe、绑定 `DesignSpec`、存在未解决的 Review Notes、正在预览主题或已有近期判定缓存。
 
@@ -243,30 +245,60 @@ description: "@judexlabs/inquest-mcp 暴露的全部 16 个 inquest_* MCP 工具
 
 ---
 
-## `inquest_run_seo_geo`
+## `inquest_run_seo`
 
-在目标标签页上执行确定性 [SEO / GEO 审计](/zh-cn/docs/workflows/seo-geo)，支持可选的同源匿名网络探测、环境模式、基线对比与源码线索。
+在目标标签页上执行确定性 <UpstreamCount source="inquest-mcp" metric="seoChecks" /> 项 [SEO 审计](/zh-cn/docs/workflows/seo)（可抓取性、元数据、结构化数据与渲染一致性），支持可选的同源匿名网络探测、环境模式、基线对比与源码线索。
 
 - **参数：**
   - `tabId`（`number`，可选）
-  - `environmentMode`（`'auto' | 'dev' | 'prod'`，可选）— 控制本地开发或生产环境的抓取预期。
+  - `environmentMode`（`'auto' | 'dev' | 'prod'`，默认 `'auto'`）— 控制本地开发或生产环境的抓取预期。
   - `pageType`（`'auto' | 'article' | 'landing' | 'product'`，默认 `'auto'`）— 选择与页面定位匹配的审计模式（`auto` 会根据页面公开元数据与结构自动推断）。
-  - `includeNetworkProbes`（`boolean`，可选）— 启用时仅向当前活动页面同源发起匿名请求（`credentials: 'omit'`、`cache: 'no-store'`）。
+  - `includeNetworkProbes`（`boolean`，默认 `true`）— 启用时仅向当前活动页面同源发起匿名请求（`credentials: 'omit'`、`cache: 'no-store'`），拉取原始 HTML、`/robots.txt` 与站点地图。
   - `includeSourceHints`（`boolean`，可选）— 附带检测到的组件或框架线索。
-  - `resetBaseline`（`boolean`，可选）— 在计算差异前重置已保存的 SEO/GEO 基线。
+  - `resetBaseline`（`boolean`，默认 `false`）— 在计算差异前重置当前环境槽位保存的 SEO 基线。
   - `format`（`'json' | 'markdown' | 'both'`，默认 `'both'`）
-- **返回结构：** `SeoGeoRunRpcResult & { resolvedTab: McpResolvedTab }`。
+- **返回结构：** 结构化 SEO 报告（评分、按优先级排列的检查项、可选基线 diff 与 `sourceHint` 条目）及 `resolvedTab: McpResolvedTab`。
 - **页面影响：** DOM 只读；可选匿名请求严格限定于当前活动标签页的同源站点。
 
 ---
 
-## `inquest_get_seo_geo_report`
+## `inquest_get_seo_report`
 
-读取目标标签页已缓存的 SEO/GEO 审计报告（及可选 AI 优化建议），不重新发起网络探测。
+读取目标标签页已缓存的 SEO 审计报告（及可选 AI 优化建议），不重新发起网络探测。
 
 - **参数：**
   - `tabId`（`number`，可选）
-  - `includeAiAdvice`（`boolean`，可选）— 存在缓存时一并返回可选 BYOK 纯文本 SEO/GEO 建议。
+  - `includeAiAdvice`（`boolean`，默认 `true`）— 存在缓存时一并返回可选 BYOK 纯文本 SEO 建议。
   - `format`（`'json' | 'markdown' | 'both'`，默认 `'both'`）
-- **返回结构：** `SeoGeoGetReportRpcResult & { resolvedTab: McpResolvedTab }`。
+- **返回结构：** 已缓存的 SEO 报告与可选纯文本建议，以及 `resolvedTab: McpResolvedTab`。
+- **页面影响：** 只读（零网络探测）。
+
+---
+
+## `inquest_run_geo`
+
+在目标标签页上执行确定性 <UpstreamCount source="inquest-mcp" metric="geoChecks" /> 项 [GEO 审计](/zh-cn/docs/workflows/geo)（AI 爬虫访问、`Content-Usage` 信号、`llms.txt` 与 Markdown 发现、可引用性、可提取性与结构化数据），支持可选的同源匿名网络探测、环境模式、基线对比与源码线索。
+
+- **参数：**
+  - `tabId`（`number`，可选）
+  - `environmentMode`（`'auto' | 'dev' | 'prod'`，默认 `'auto'`）— 控制本地开发或生产环境的发现与爬虫预期。
+  - `pageType`（`'auto' | 'article' | 'landing' | 'product'`，默认 `'auto'`）— 选择与页面定位匹配的审计模式（`auto` 会根据页面公开元数据与结构自动推断）。
+  - `includeNetworkProbes`（`boolean`，默认 `true`）— 启用时仅向当前活动页面同源发起匿名请求（`credentials: 'omit'`、`cache: 'no-store'`），拉取原始 HTML、`/robots.txt`、`/llms.txt`、`/llms-full.txt` 以及可选 Markdown 内容协商（`Accept: text/markdown` 或同源 `alternate` 链接）。
+  - `includeSourceHints`（`boolean`，可选）— 附带检测到的组件或框架线索。
+  - `resetBaseline`（`boolean`，默认 `false`）— 在计算差异前重置当前环境槽位保存的 GEO 基线。
+  - `format`（`'json' | 'markdown' | 'both'`，默认 `'both'`）
+- **返回结构：** 结构化 GEO 报告（评分、AI 爬虫矩阵、按优先级排列的检查项、可选基线 diff 与 `sourceHint` 条目）及 `resolvedTab: McpResolvedTab`。
+- **页面影响：** DOM 只读；可选匿名请求严格限定于当前活动标签页的同源站点。
+
+---
+
+## `inquest_get_geo_report`
+
+读取目标标签页已缓存的 GEO 审计报告（及可选 AI 优化建议），不重新发起网络探测。
+
+- **参数：**
+  - `tabId`（`number`，可选）
+  - `includeAiAdvice`（`boolean`，默认 `true`）— 存在缓存时一并返回可选 BYOK 纯文本 GEO 建议。
+  - `format`（`'json' | 'markdown' | 'both'`，默认 `'both'`）
+- **返回结构：** 已缓存的 GEO 报告与可选纯文本建议，以及 `resolvedTab: McpResolvedTab`。
 - **页面影响：** 只读（零网络探测）。

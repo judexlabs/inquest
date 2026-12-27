@@ -19,9 +19,9 @@ import {
 import { SITE_CONFIG } from './site.ts';
 
 describe('inquest site & docs configuration', () => {
-  it('defines 21 product-local doc slugs without inquest/ or leading slash prefixes', () => {
-    expect(ALL_DOC_SLUGS).toHaveLength(21);
-    expect(new Set(ALL_DOC_SLUGS).size).toBe(21);
+  it('defines 22 product-local doc slugs without inquest/ or leading slash prefixes', () => {
+    expect(ALL_DOC_SLUGS).toHaveLength(22);
+    expect(new Set(ALL_DOC_SLUGS).size).toBe(22);
 
     for (const slug of ALL_DOC_SLUGS) {
       expect(slug.startsWith('inquest')).toBe(false);
@@ -43,11 +43,11 @@ describe('inquest site & docs configuration', () => {
 
   it('generates clean canonical and prerender route lists', () => {
     expect(STATIC_PAGE_PATHS).toEqual(['/']);
-    expect(EN_CANONICAL_ROUTES).toHaveLength(22);
-    expect(ZH_CANONICAL_ROUTES).toHaveLength(22);
-    expect(ALL_CANONICAL_ROUTES).toHaveLength(44);
-    expect(new Set(ALL_CANONICAL_ROUTES).size).toBe(44);
-    expect(ALL_PRERENDER_ROUTES).toHaveLength(45);
+    expect(EN_CANONICAL_ROUTES).toHaveLength(23);
+    expect(ZH_CANONICAL_ROUTES).toHaveLength(23);
+    expect(ALL_CANONICAL_ROUTES).toHaveLength(46);
+    expect(new Set(ALL_CANONICAL_ROUTES).size).toBe(46);
+    expect(ALL_PRERENDER_ROUTES).toHaveLength(47);
     expect(ALL_PRERENDER_ROUTES.at(-1)).toBe('/404');
   });
 

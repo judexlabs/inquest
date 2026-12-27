@@ -13,8 +13,8 @@ Inquest 采用**本地优先**（local-first）设计。核心审计、Element P
 | 偏好与设置 | 语言、主题、工具栏规则、固定来源、API 密钥/端点 | **否**（保存在本地浏览器存储） | 无 |
 | 可选本地 Agent 桥接 | 审计结果、已固定的 Probe 快照、按需截取的视口截图 | **否**（仅本地回环） | 本机 `ws://127.0.0.1:<port>` |
 | 可选 BYOK AI 评审 | 结构化页面摘要（`websiteContent`）及可选的可见标签页 JPEG 截图 | **是——仅在用户显式配置并触发时** | 用户配置的 OpenAI 兼容 API 端点 |
-| 按需 SEO/GEO 网络探测 | 通过匿名请求（`credentials: 'omit'`、`cache: 'no-store'`）拉取同源原始 HTML、`/robots.txt`、站点地图、`/llms.txt` 与 `/llms-full.txt` | **是——仅限浏览器 ↔ 当前活动站点（零 Judex Labs 上报）** | 当前活动页面的同源站点 |
-| 可选 BYOK AI SEO/GEO 建议 | 纯文本结构化 SEO/GEO 检查发现与片段上下文（`websiteContent`；无截图） | **是——仅在用户显式配置并触发时** | 用户配置的 OpenAI 兼容 API 端点 |
+| 按需 SEO 与 GEO 网络探测 | 同源匿名请求（`credentials: 'omit'`、`cache: 'no-store'`）：SEO 拉取原始 HTML、`/robots.txt` 与站点地图；GEO 拉取原始 HTML、`/robots.txt`、`/llms.txt`、`/llms-full.txt` 及可选 Markdown 内容协商（`Accept: text/markdown` 或同源 `alternate` 链接） | **是——仅限浏览器 ↔ 当前活动站点（零 Judex Labs 上报）** | 当前活动页面的同源站点 |
+| 可选 BYOK AI SEO 与 GEO 建议 | 纯文本结构化 SEO 或 GEO 检查发现与片段上下文（`websiteContent`；无截图） | **是——仅在用户显式配置并触发时** | 用户配置的 OpenAI 兼容 API 端点 |
 | 可选 Judex Labs 账户与 Pro 许可 | OAuth 账户标识、邮箱、订阅/许可/试用状态及签名权益票据（不含网页 DOM、截图、SEO 探测或 BYOK 密钥） | **是——仅在用户登录以开启试用或激活 Pro 时** | `https://id.judexlabs.com`（Judex Labs） |
 
 ### Chrome 数据使用承诺

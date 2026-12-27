@@ -13,8 +13,8 @@ Inquest is built **local-first**. Core audits, Element Probe, and Theme Sandbox 
 | Preferences & Settings | Locale, theme, toolbar rules, pinned origins, API key/endpoint | No (stored in local browser storage) | None |
 | Optional Local Agent Bridge | Audit verdict, pinned probe snapshot, requested viewport screenshot | No (loopback only) | `ws://127.0.0.1:<port>` on user's machine |
 | Optional BYOK AI Critique | Structured page summary (`websiteContent`) and optional visible-tab JPEG screenshot | Yes — only when explicitly configured and triggered by user | User-configured OpenAI-compatible API endpoint |
-| On-Demand SEO/GEO Network Probe | Same-origin raw HTML, `/robots.txt`, sitemap, `/llms.txt`, and `/llms-full.txt` fetched anonymously (`credentials: 'omit'`, `cache: 'no-store'`) | Yes — user browser ↔ active site only (zero Judex Labs reporting) | Active page's own origin |
-| Optional BYOK AI SEO/GEO Suggestions | Text-only structured SEO/GEO findings and snippet context (`websiteContent`; no screenshot) | Yes — only when explicitly configured and triggered by user | User-configured OpenAI-compatible API endpoint |
+| On-Demand SEO & GEO Network Probes | Same-origin anonymous fetches (`credentials: 'omit'`, `cache: 'no-store'`): SEO fetches raw HTML, `/robots.txt`, and sitemap; GEO fetches raw HTML, `/robots.txt`, `/llms.txt`, `/llms-full.txt`, and optional Markdown negotiation (`Accept: text/markdown` or same-origin alternate link) | Yes — user browser ↔ active site only (zero Judex Labs reporting) | Active page's own origin |
+| Optional BYOK AI SEO & GEO Suggestions | Text-only structured SEO or GEO findings and snippet context (`websiteContent`; no screenshot) | Yes — only when explicitly configured and triggered by user | User-configured OpenAI-compatible API endpoint |
 | Optional Judex Labs Account & Pro License | OAuth account identifier, email, subscription/license/trial status, and signed entitlement ticket (zero webpage DOM, screenshots, SEO probes, or BYOK keys) | Yes — only when user signs in to start a trial or activate Pro | `https://id.judexlabs.com` (Judex Labs) |
 
 ### Chrome Data Use Certifications
