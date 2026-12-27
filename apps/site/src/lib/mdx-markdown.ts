@@ -367,8 +367,16 @@ function parseUpstreamSource(raw: string): 'inquest-mcp' {
   throw new Error(`Invalid upstream source="${raw}".`);
 }
 
-function parseUpstreamMetric(raw: string): 'rules' | 'seoGeoChecks' | 'mcpTools' | 'errorCodes' {
-  if (raw === 'rules' || raw === 'seoGeoChecks' || raw === 'mcpTools' || raw === 'errorCodes') {
+function parseUpstreamMetric(
+  raw: string,
+): 'rules' | 'seoChecks' | 'geoChecks' | 'mcpTools' | 'errorCodes' {
+  if (
+    raw === 'rules' ||
+    raw === 'seoChecks' ||
+    raw === 'geoChecks' ||
+    raw === 'mcpTools' ||
+    raw === 'errorCodes'
+  ) {
     return raw;
   }
 

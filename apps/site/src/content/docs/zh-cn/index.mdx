@@ -19,7 +19,7 @@ Inquest 将 <UpstreamCount source="inquest-mcp" metric="rules" /> 条确定性�
 - **设计漂移（`Warn`）** — 对照已绑定的 `DesignSpec` 契约或自动 `:root` 基线，检查色彩令牌、字体、圆角阶梯与禁用视觉模式。
 - **低质模板信号（`Warn`）** — 识别占位或失效交互、虚假实时遥测指示器、眉标胶囊堆砌以及过度装饰的模板残留。
 
-完整 <UpstreamCount source="inquest-mcp" metric="rules" /> 条规则 ID、严重级别、适用作用域以及 W3C / WCAG / MDN 参考链接请参阅[规则参考](/zh-cn/docs/rules)；全部 <UpstreamCount source="inquest-mcp" metric="seoGeoChecks" /> 项搜索与 AI 引用检查请参阅 [SEO / GEO 审计](/zh-cn/docs/workflows/seo-geo)。
+完整 <UpstreamCount source="inquest-mcp" metric="rules" /> 条规则 ID、严重级别、适用作用域以及 W3C / WCAG / MDN 参考链接请参阅[规则参考](/zh-cn/docs/rules)；<UpstreamCount source="inquest-mcp" metric="seoChecks" /> 项搜索抓取与元数据检查请参阅 [SEO 审计](/zh-cn/docs/workflows/seo)；<UpstreamCount source="inquest-mcp" metric="geoChecks" /> 项 AI 访问与引用检查请参阅 [GEO 审计](/zh-cn/docs/workflows/geo)。
 
 ## 四个扩展界面
 
@@ -46,8 +46,8 @@ Inquest 将 <UpstreamCount source="inquest-mcp" metric="rules" /> 条确定性�
 | Element Probe（`Alt+Shift+P`，几何盒模型、间距、样式、成对元素间距） | 已包含 |
 | 实时 Theme Sandbox（`5` 个内置预设、对比度保护、原样/预览切换） | 已包含 |
 | DesignSpec 绑定与按路由保存的 Review Notes | 已包含 |
-| SEO / GEO 审计（`5` 个维度共 <UpstreamCount source="inquest-mcp" metric="seoGeoChecks" /> 项检查） | 已包含 |
-| 可选 BYOK AI 评审与纯文本 SEO/GEO 建议 | 已包含 |
+| SEO 审计（`4` 个维度共 <UpstreamCount source="inquest-mcp" metric="seoChecks" /> 项检查）与 GEO 审计（`5` 个维度共 <UpstreamCount source="inquest-mcp" metric="geoChecks" /> 项检查） | 已包含 |
+| 可选 BYOK AI 评审与纯文本 SEO / GEO 建议 | 已包含 |
 | 可选本地回环 Agent 桥接（`127.0.0.1`，<UpstreamCount source="inquest-mcp" metric="mcpTools" /> 个 MCP 工具） | 已包含 |
 | 可选 Judex Labs 账户与 Pro 许可（`https://id.judexlabs.com`） | 已包含 |
 | 英文与简体中文（`zh_CN`）运行时本地化 | 已包含 |

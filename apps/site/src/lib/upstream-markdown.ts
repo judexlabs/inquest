@@ -9,7 +9,7 @@ type InquestArtifact = 'mcp' | 'extension' | 'liveChrome';
 
 type UpstreamSource = 'inquest-mcp';
 
-type InquestMetric = 'rules' | 'seoGeoChecks' | 'mcpTools' | 'errorCodes';
+type InquestMetric = 'rules' | 'seoChecks' | 'geoChecks' | 'mcpTools' | 'errorCodes';
 
 interface RuleIndexRow {
   id: string;
@@ -70,8 +70,10 @@ export function resolveUpstreamCount(source: UpstreamSource, metric: InquestMetr
   switch (metric) {
     case 'rules':
       return INQUEST_SITE_DATA.rules.length;
-    case 'seoGeoChecks':
-      return INQUEST_SITE_DATA.seoGeoChecks.length;
+    case 'seoChecks':
+      return INQUEST_SITE_DATA.seoChecks.length;
+    case 'geoChecks':
+      return INQUEST_SITE_DATA.geoChecks.length;
     case 'mcpTools':
       return INQUEST_SITE_DATA.mcpTools.length;
     case 'errorCodes':

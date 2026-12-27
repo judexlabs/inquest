@@ -121,10 +121,10 @@ function stripFencedCodeBlocks(markdown: string): string {
 }
 
 describe('built artifacts, sitemap, headers, and Pagefind', () => {
-  it('emits exactly 45 HTML files (22 EN + 22 ZH-CN + flat 404.html) and required static endpoints', () => {
-    expect(EXPECTED_PER_LOCALE).toBe(22);
-    expect(EXPECTED_CANONICAL).toBe(44);
-    expect(EXPECTED_HTML).toBe(45);
+  it('emits exactly 47 HTML files (23 EN + 23 ZH-CN + flat 404.html) and required static endpoints', () => {
+    expect(EXPECTED_PER_LOCALE).toBe(23);
+    expect(EXPECTED_CANONICAL).toBe(46);
+    expect(EXPECTED_HTML).toBe(47);
     expect(fs.existsSync(path.join(DIST_DIR, '404'))).toBe(false);
 
     const requiredFiles = [
@@ -136,6 +136,7 @@ describe('built artifacts, sitemap, headers, and Pagefind', () => {
       'sitemap.xml',
       'robots.txt',
       '_headers',
+      '_redirects',
       'pagefind/pagefind.js',
     ];
 
@@ -165,9 +166,14 @@ describe('built artifacts, sitemap, headers, and Pagefind', () => {
 
     expect(robots).toContain('Sitemap: https://inquest.judexlabs.com/sitemap.xml');
     expect(robots).not.toContain('sitemap-index.xml');
+
+    const redirects = readDistFile('_redirects');
+
+    expect(redirects).toContain('/docs/workflows/seo-geo /docs/workflows/seo 301');
+    expect(redirects).toContain('/zh-cn/docs/workflows/seo-geo /zh-cn/docs/workflows/seo 301');
   });
 
-  it('emits 44 slashless inquest.judexlabs.com sitemap.xml entries with hreflang alternates and zero /404', () => {
+  it('emits 46 slashless inquest.judexlabs.com sitemap.xml entries with hreflang alternates and zero /404', () => {
     const xml = readDistFile('sitemap.xml');
 
     expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
@@ -199,7 +205,7 @@ describe('built artifacts, sitemap, headers, and Pagefind', () => {
     }
   });
 
-  it('indexes 22 en and 22 zh-cn pages in Pagefind with pagefind.js and zero pruned UI assets', () => {
+  it('indexes 23 en and 23 zh-cn pages in Pagefind with pagefind.js and zero pruned UI assets', () => {
     const pagefindDir = path.join(DIST_DIR, 'pagefind');
 
     expect(fs.existsSync(path.join(pagefindDir, 'pagefind.js'))).toBe(true);
@@ -229,7 +235,7 @@ describe('built artifacts, sitemap, headers, and Pagefind', () => {
 });
 
 describe('llms.txt and llms-full.txt corpora', () => {
-  it('expands all custom MDX tags and includes all 22 rule IDs, 16 MCP tools, and clean /docs/rules/ links', () => {
+  it('expands all custom MDX tags and includes all 22 rule IDs, 18 MCP tools, and clean /docs/rules/ links', () => {
     const llmsIndex = readDistFile('llms.txt');
     const llmsFull = readDistFile('llms-full.txt');
     const combined = `${llmsIndex}\n${llmsFull}`;
@@ -262,12 +268,15 @@ describe('llms.txt and llms-full.txt corpora', () => {
       expect(llmsFull, `llms-full.txt missing rule ${rule.id}`).toContain(rule.id);
     }
 
-    expect(INQUEST_SITE_DATA.mcpTools).toHaveLength(16);
+    expect(INQUEST_SITE_DATA.mcpTools).toHaveLength(18);
 
     for (const tool of INQUEST_SITE_DATA.mcpTools) {
       expect(llmsFull, `llms-full.txt missing MCP tool ${tool.name}`).toContain(tool.name);
     }
 
+    expect(combined).toContain('https://inquest.judexlabs.com/docs/workflows/seo');
+    expect(combined).toContain('https://inquest.judexlabs.com/docs/workflows/geo');
+    expect(combined).not.toContain('/docs/workflows/seo-geo');
     expect(combined).toContain('https://inquest.judexlabs.com/docs/rules/');
     expect(llmsFull).toContain('](/docs/rules/');
   });
@@ -356,7 +365,7 @@ describe('link scoping, canonical privacy URLs, and internal link integrity', ()
     expect(violations).toEqual([]);
   });
 
-  it('resolves every internal <a href="/..."> and #fragment across all 44 canonical HTML pages', () => {
+  it('resolves every internal <a href="/..."> and #fragment across all 46 canonical HTML pages', () => {
     const idCache = new Map<string, Set<string>>();
     const issues: string[] = [];
 

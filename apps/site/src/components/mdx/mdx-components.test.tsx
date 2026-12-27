@@ -121,7 +121,8 @@ describe('MDX components', () => {
         <ProductVersion product="inquest" artifact="mcp" />
         <ProductVersion product="inquest" artifact="extension" />
         <UpstreamCount source="inquest-mcp" metric="rules" />
-        <UpstreamCount source="inquest-mcp" metric="seoGeoChecks" />
+        <UpstreamCount source="inquest-mcp" metric="seoChecks" />
+        <UpstreamCount source="inquest-mcp" metric="geoChecks" />
         <UpstreamCount source="inquest-mcp" metric="mcpTools" />
       </>,
     );
@@ -129,7 +130,8 @@ describe('MDX components', () => {
     expect(container.textContent).toContain(INQUEST_SITE_DATA.mcpVersion);
     expect(container.textContent).toContain(INQUEST_SITE_DATA.extensionVersion);
     expect(container.textContent).toContain(String(INQUEST_SITE_DATA.rules.length));
-    expect(container.textContent).toContain(String(INQUEST_SITE_DATA.seoGeoChecks.length));
+    expect(container.textContent).toContain(String(INQUEST_SITE_DATA.seoChecks.length));
+    expect(container.textContent).toContain(String(INQUEST_SITE_DATA.geoChecks.length));
     expect(container.textContent).toContain(String(INQUEST_SITE_DATA.mcpTools.length));
   });
 

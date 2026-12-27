@@ -1,9 +1,9 @@
 ---
 title: MCP Agent Workflows
-description: Proven multi-step workflows for silent UI verification, live Element Probe handoff, DesignSpec checks, Review Notes, SEO/GEO audits, and Theme Sandbox previews.
+description: Proven multi-step workflows for silent UI verification, live Element Probe handoff, DesignSpec checks, Review Notes, SEO audits, GEO audits, and Theme Sandbox previews.
 ---
 
-The canonical `inquest` skill routes agent requests to multi-step workflows covering visual audits, live Probe handoffs, theme previews, `design-spec` contracts, `review-notes` triage, and `seo-geo` verification.
+The canonical `inquest` skill routes agent requests to multi-step workflows covering visual audits, live Probe handoffs, theme previews, `design-spec` contracts, `review-notes` triage, `seo-audit`, and `geo-audit` verification.
 
 <Aside type="note" title="Browser compatibility">
   These MCP workflows target **Google Chrome (Manifest V3)**. Browser-internal pages (`chrome://`, `chrome-extension://`, `about:`) are blocked with `RESTRICTED_PAGE`.
@@ -98,11 +98,12 @@ Use this workflow to test palette adjustments, light/dark modes, and WCAG contra
 
 </Steps>
 
-## 4. DesignSpec, Review Notes & SEO/GEO Loops
+## 4. DesignSpec, Review Notes, SEO & GEO Loops
 
 - **`design-spec`:** Call `inquest_get_design_spec` to see whether the active origin uses a bound `DesignSpec` contract or automatic `:root` baseline mode. Use `inquest_set_design_spec` (with exactly one of `spec`, `rawText`, `lockCurrentPage`, or `clear`) to keep `design-drift/*` checks aligned with project tokens.
 - **`review-notes`:** Call `inquest_get_review_notes({ status: 'open' })` to list user-pinned route feedback, apply fixes in source code, re-verify silently, and mark handled notes with `inquest_resolve_review_notes`.
-- **`seo-geo`:** Call `inquest_run_seo_geo` (with `environmentMode: 'auto' | 'dev' | 'prod'`, `pageType: 'auto' | 'article' | 'landing' | 'product'`, and optional `includeNetworkProbes`) to verify all <UpstreamCount source="inquest-mcp" metric="seoGeoChecks" /> deterministic checks in [SEO / GEO Audit](/docs/workflows/seo-geo). Use `inquest_get_seo_geo_report` afterward to inspect cached results without repeating network probes.
+- **`seo-audit`:** Call `inquest_run_seo` (with `environmentMode: 'auto' | 'dev' | 'prod'`, `pageType: 'auto' | 'article' | 'landing' | 'product'`, and optional `includeNetworkProbes`) to verify all <UpstreamCount source="inquest-mcp" metric="seoChecks" /> deterministic checks in [SEO Audit](/docs/workflows/seo). Use `inquest_get_seo_report` afterward to inspect cached results without repeating network probes.
+- **`geo-audit`:** Call `inquest_run_geo` (with `environmentMode: 'auto' | 'dev' | 'prod'`, `pageType: 'auto' | 'article' | 'landing' | 'product'`, and optional `includeNetworkProbes`) to verify all <UpstreamCount source="inquest-mcp" metric="geoChecks" /> deterministic checks in [GEO Audit](/docs/workflows/geo). Use `inquest_get_geo_report` afterward to inspect cached results without repeating network probes.
 
 ## Mandatory Agent Guardrails
 

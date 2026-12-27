@@ -1,6 +1,6 @@
 ---
 title: MCP Tools Reference
-description: Complete schema reference for all 16 inquest_* MCP tools exposed by @judexlabs/inquest-mcp, including parameters, defaults, returns, and page impact.
+description: Complete schema reference for all 18 inquest_* MCP tools exposed by @judexlabs/inquest-mcp, including parameters, defaults, returns, and page impact.
 ---
 
 `@judexlabs/inquest-mcp` registers **<UpstreamCount source="inquest-mcp" metric="mcpTools" />** `inquest_*` tools over stdio MCP. Every tool returns human-readable Markdown, structured JSON, or both (controlled by `format` where supported). On errors, tools return `isError: true` with `[McpErrorCode] <message>` and actionable remediation guidance.
@@ -27,8 +27,10 @@ description: Complete schema reference for all 16 inquest_* MCP tools exposed by
 | [`inquest_set_design_spec`](#inquest_set_design_spec) | `15s` | Updates origin-bound `DesignSpec` contract |
 | [`inquest_get_review_notes`](#inquest_get_review_notes) | `15s` | Read-only |
 | [`inquest_resolve_review_notes`](#inquest_resolve_review_notes) | `15s` | Updates Review Note status on route |
-| [`inquest_run_seo_geo`](#inquest_run_seo_geo) | `30s` | Optional same-origin anonymous probes; read-only DOM |
-| [`inquest_get_seo_geo_report`](#inquest_get_seo_geo_report) | `15s` | Read-only (cached report, zero network probes) |
+| [`inquest_run_seo`](#inquest_run_seo) | `30s` | Optional same-origin anonymous probes; read-only DOM |
+| [`inquest_get_seo_report`](#inquest_get_seo_report) | `15s` | Read-only (cached report, zero network probes) |
+| [`inquest_run_geo`](#inquest_run_geo) | `30s` | Optional same-origin anonymous probes; read-only DOM |
+| [`inquest_get_geo_report`](#inquest_get_geo_report) | `15s` | Read-only (cached report, zero network probes) |
 
 ## Shared Parameters
 
@@ -243,30 +245,60 @@ Mark one or more pinned Review Notes on the target tab route as resolved or reop
 
 ---
 
-## `inquest_run_seo_geo`
+## `inquest_run_seo`
 
-Run the deterministic [SEO / GEO Audit](/docs/workflows/seo-geo) on a tab with optional same-origin anonymous network probes, environment mode, baseline diff, and source hints.
+Run the deterministic <UpstreamCount source="inquest-mcp" metric="seoChecks" />-check [SEO Audit](/docs/workflows/seo) (crawlability, metadata, structured data, rendering parity) on a tab with optional same-origin anonymous network probes, environment mode, baseline diff, and source hints.
 
 - **Parameters:**
   - `tabId` (`number`, optional)
-  - `environmentMode` (`'auto' | 'dev' | 'prod'`, optional) — Control development vs. production crawlability expectations.
+  - `environmentMode` (`'auto' | 'dev' | 'prod'`, default `'auto'`) — Control development vs. production crawlability expectations.
   - `pageType` (`'auto' | 'article' | 'landing' | 'product'`, default `'auto'`) — Choose the page-type audit profile (`auto` infers it from the active page's metadata and structure).
-  - `includeNetworkProbes` (`boolean`, optional) — When enabled, performs anonymous same-origin fetches (`credentials: 'omit'`, `cache: 'no-store'`).
+  - `includeNetworkProbes` (`boolean`, default `true`) — When enabled, performs anonymous same-origin fetches (`credentials: 'omit'`, `cache: 'no-store'`) for raw HTML, `/robots.txt`, and sitemap.
   - `includeSourceHints` (`boolean`, optional) — Include detected component/framework hints where available.
-  - `resetBaseline` (`boolean`, optional) — Reset the saved SEO/GEO baseline before computing diff.
+  - `resetBaseline` (`boolean`, default `false`) — Reset the saved SEO baseline for the resolved environment slot before computing diff.
   - `format` (`'json' | 'markdown' | 'both'`, default `'both'`)
-- **Return shape:** `SeoGeoRunRpcResult & { resolvedTab: McpResolvedTab }`.
+- **Return shape:** Structured SEO report (score, prioritized checks, optional baseline diff, and `sourceHint` entries) plus `resolvedTab: McpResolvedTab`.
 - **Page impact:** Read-only DOM inspection; optional anonymous requests strictly to the active tab's own origin.
 
 ---
 
-## `inquest_get_seo_geo_report`
+## `inquest_get_seo_report`
 
-Retrieve the cached SEO/GEO audit report (and optional AI optimization advice) for a tab without re-running network probes.
+Retrieve the cached SEO audit report (and optional AI optimization advice) for a tab without re-running network probes.
 
 - **Parameters:**
   - `tabId` (`number`, optional)
-  - `includeAiAdvice` (`boolean`, optional) — Include cached BYOK text-only SEO/GEO suggestions if present.
+  - `includeAiAdvice` (`boolean`, default `true`) — Include cached BYOK text-only SEO suggestions if present.
   - `format` (`'json' | 'markdown' | 'both'`, default `'both'`)
-- **Return shape:** `SeoGeoGetReportRpcResult & { resolvedTab: McpResolvedTab }`.
+- **Return shape:** Cached SEO report and optional text-only advice plus `resolvedTab: McpResolvedTab`.
+- **Page impact:** Read-only (zero network probes).
+
+---
+
+## `inquest_run_geo`
+
+Run the deterministic <UpstreamCount source="inquest-mcp" metric="geoChecks" />-check [GEO Audit](/docs/workflows/geo) (AI crawler access, content-usage signals, `llms.txt` & Markdown discovery, citability, extractability, schema) on a tab with optional same-origin anonymous network probes, environment mode, baseline diff, and source hints.
+
+- **Parameters:**
+  - `tabId` (`number`, optional)
+  - `environmentMode` (`'auto' | 'dev' | 'prod'`, default `'auto'`) — Control development vs. production discovery and crawler expectations.
+  - `pageType` (`'auto' | 'article' | 'landing' | 'product'`, default `'auto'`) — Choose the page-type audit profile (`auto` infers it from the active page's metadata and structure).
+  - `includeNetworkProbes` (`boolean`, default `true`) — When enabled, performs anonymous same-origin fetches (`credentials: 'omit'`, `cache: 'no-store'`) for raw HTML, `/robots.txt`, `/llms.txt`, `/llms-full.txt`, and optional Markdown negotiation (`Accept: text/markdown` or same-origin alternate link).
+  - `includeSourceHints` (`boolean`, optional) — Include detected component/framework hints where available.
+  - `resetBaseline` (`boolean`, default `false`) — Reset the saved GEO baseline for the resolved environment slot before computing diff.
+  - `format` (`'json' | 'markdown' | 'both'`, default `'both'`)
+- **Return shape:** Structured GEO report (score, AI crawler matrix, prioritized checks, optional baseline diff, and `sourceHint` entries) plus `resolvedTab: McpResolvedTab`.
+- **Page impact:** Read-only DOM inspection; optional anonymous requests strictly to the active tab's own origin.
+
+---
+
+## `inquest_get_geo_report`
+
+Retrieve the cached GEO audit report (and optional AI optimization advice) for a tab without re-running network probes.
+
+- **Parameters:**
+  - `tabId` (`number`, optional)
+  - `includeAiAdvice` (`boolean`, default `true`) — Include cached BYOK text-only GEO suggestions if present.
+  - `format` (`'json' | 'markdown' | 'both'`, default `'both'`)
+- **Return shape:** Cached GEO report and optional text-only advice plus `resolvedTab: McpResolvedTab`.
 - **Page impact:** Read-only (zero network probes).

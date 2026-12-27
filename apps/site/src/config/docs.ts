@@ -45,7 +45,8 @@ const SIDEBAR_GROUPS: readonly SidebarGroup[] = [
         label: { en: 'Theme Sandbox', 'zh-cn': 'Theme Sandbox' },
       },
       { slug: 'workflows/ai-critique', label: { en: 'AI Critique', 'zh-cn': 'AI 评审' } },
-      { slug: 'workflows/seo-geo', label: { en: 'SEO / GEO Audit', 'zh-cn': 'SEO / GEO 审计' } },
+      { slug: 'workflows/seo', label: { en: 'SEO Audit', 'zh-cn': 'SEO 审计' } },
+      { slug: 'workflows/geo', label: { en: 'GEO Audit', 'zh-cn': 'GEO 审计' } },
     ],
   },
   {

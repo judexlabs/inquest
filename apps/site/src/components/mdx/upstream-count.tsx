@@ -2,7 +2,7 @@ import { resolveUpstreamCount } from '@/lib/upstream-markdown';
 
 export interface UpstreamCountProps {
   readonly source: 'inquest-mcp';
-  readonly metric: 'rules' | 'seoGeoChecks' | 'mcpTools' | 'errorCodes';
+  readonly metric: 'rules' | 'seoChecks' | 'geoChecks' | 'mcpTools' | 'errorCodes';
 }
 
 export function UpstreamCount({ source, metric }: UpstreamCountProps) {

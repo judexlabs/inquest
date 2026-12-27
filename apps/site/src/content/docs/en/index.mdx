@@ -19,7 +19,7 @@ Inquest organizes its <UpstreamCount source="inquest-mcp" metric="rules" /> dete
 - **Design Drift (`Warn`)** — Consistency checks against a bound `DesignSpec` contract or automatic `:root` baseline for color tokens, typography, corner radii, and forbidden visual patterns.
 - **Slop Signals (`Warn`)** — Checks for placeholder or dead affordances, fake live telemetry indicators, repetitive eyebrow pills, and heavy unedited template decoration.
 
-See the [Rule Reference](/docs/rules) for all <UpstreamCount source="inquest-mcp" metric="rules" /> rule IDs, severities, scopes, and W3C/WCAG/MDN links, and [SEO / GEO Audit](/docs/workflows/seo-geo) for all <UpstreamCount source="inquest-mcp" metric="seoGeoChecks" /> search and AI-citation checks.
+See the [Rule Reference](/docs/rules) for all <UpstreamCount source="inquest-mcp" metric="rules" /> rule IDs, severities, scopes, and W3C/WCAG/MDN links, [SEO Audit](/docs/workflows/seo) for all <UpstreamCount source="inquest-mcp" metric="seoChecks" /> search crawlability and metadata checks, and [GEO Audit](/docs/workflows/geo) for all <UpstreamCount source="inquest-mcp" metric="geoChecks" /> AI-access and citation checks.
 
 ## Four Extension Surfaces
 
@@ -46,8 +46,8 @@ See the [Rule Reference](/docs/rules) for all <UpstreamCount source="inquest-mcp
 | Element Probe (`Alt+Shift+P`, geometry, spacing, styles, peer distance) | Shipped |
 | Live Theme Sandbox (`5` built-in presets, contrast safeguards, before/after toggle) | Shipped |
 | DesignSpec binding & route-scoped Review Notes | Shipped |
-| SEO / GEO Audit (<UpstreamCount source="inquest-mcp" metric="seoGeoChecks" /> checks across `5` dimensions) | Shipped |
-| Optional BYOK AI Critique & text-only SEO/GEO suggestions | Shipped |
+| SEO Audit (<UpstreamCount source="inquest-mcp" metric="seoChecks" /> checks across `4` dimensions) & GEO Audit (<UpstreamCount source="inquest-mcp" metric="geoChecks" /> checks across `5` dimensions) | Shipped |
+| Optional BYOK AI Critique & text-only SEO / GEO suggestions | Shipped |
 | Optional local loopback Agent bridge (`127.0.0.1`, <UpstreamCount source="inquest-mcp" metric="mcpTools" /> MCP tools) | Shipped |
 | Optional Judex Labs account & Pro license (`https://id.judexlabs.com`) | Shipped |
 | English & Simplified Chinese (`zh_CN`) runtime localization | Shipped |

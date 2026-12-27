@@ -249,7 +249,7 @@ export const INQUEST_DICTIONARY: Readonly<Record<Locale, InquestDictionary>> = {
         {
           status: 'Available Now',
           title: 'Inquest Pro ($19 One-Time)',
-          body: 'SEO & GEO audit (19 deterministic checks + diff), DESIGN.md tokens & drift guard, anchored in-page Review Notes, BYOK AI critiques & SEO advice, and full Pro MCP tools — with a 7-day card-free trial.',
+          body: 'Separate SEO (15 checks) & GEO (15 checks) audits with diff, DESIGN.md tokens & drift guard, anchored in-page Review Notes, BYOK AI critiques & SEO/GEO advice, and full Pro MCP tools — with a 7-day card-free trial.',
           footnote: 'One-time purchase · lifetime local access · account-bound across browsers.',
         },
         {
@@ -377,7 +377,7 @@ export const INQUEST_DICTIONARY: Readonly<Record<Locale, InquestDictionary>> = {
         {
           status: '现已可用',
           title: 'Inquest Pro（$19 一次买断）',
-          body: 'SEO 与 GEO 审计（19 项确定性检查与 diff）、DESIGN.md Token 与漂移守卫、页面内锚定批注、BYOK AI 评审与 SEO 建议，以及完整 Pro MCP 工具——提供 7 天免绑卡试用。',
+          body: '独立 SEO（15 项检查）与 GEO（15 项检查）审计与 diff、DESIGN.md Token 与漂移守卫、页面内锚定批注、BYOK AI 评审与 SEO/GEO 建议，以及完整 Pro MCP 工具——提供 7 天免绑卡试用。',
           footnote: '一次购买 · 终身本地使用 · 跨浏览器账号绑定。',
         },
         {
