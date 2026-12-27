@@ -1,5 +1,5 @@
 name: Rule Proposal
-description: Propose a new deterministic DOM, accessibility, design-drift, slop, or SEO/GEO rule.
+description: Propose a new deterministic DOM, accessibility, design-drift, slop, SEO, or GEO rule.
 title: '[rule]: '
 labels: ['rule-proposal']
 body:
@@ -13,7 +13,8 @@ body:
         - interaction-craft
         - design-drift
         - slop
-        - seo-geo
+        - seo
+        - geo
     validations:
       required: true
   - type: textarea

@@ -10,7 +10,7 @@
   },
   {
     "name": "inquest_get_page_state",
-    "description": "Read cached Inquest state for a tab (probe, verdict summary, dossier readiness, design spec summary, review notes summary, theme preview, optional AI critique).",
+    "description": "Read cached Inquest state for a tab (probe, verdict summary, dossier readiness, design spec summary, review notes summary, SEO/GEO summaries, theme preview, optional AI critique).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -544,8 +544,8 @@
     }
   },
   {
-    "name": "inquest_run_seo_geo",
-    "description": "Run deterministic 19-check SEO/GEO audit on a tab with optional same-origin anonymous network probes, environment mode (auto/dev/prod), pageType (auto/article/landing/product), baseline diff, and source hints.",
+    "name": "inquest_run_seo",
+    "description": "Run deterministic 15-check SEO audit on a tab (crawlability, metadata, structured data, rendering parity) with optional same-origin anonymous network probes, environment mode (auto/dev/prod), pageType (auto/article/landing/product), baseline diff, and source hints.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -592,8 +592,81 @@
     }
   },
   {
-    "name": "inquest_get_seo_geo_report",
-    "description": "Retrieve the cached SEO/GEO audit report (and optional AI optimization advice) for a tab without re-running network probes.",
+    "name": "inquest_get_seo_report",
+    "description": "Retrieve the cached SEO audit report (and optional AI optimization advice) for a tab without re-running network probes.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tabId": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "includeAiAdvice": {
+          "default": true,
+          "type": "boolean"
+        },
+        "format": {
+          "default": "both",
+          "type": "string",
+          "enum": ["json", "markdown", "both"]
+        }
+      },
+      "required": ["includeAiAdvice", "format"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "inquest_run_geo",
+    "description": "Run deterministic 15-check GEO audit on a tab (AI crawler access, content-usage signals, llms.txt & Markdown discovery, citability, extractability, schema) with optional same-origin anonymous network probes, environment mode (auto/dev/prod), pageType (auto/article/landing/product), baseline diff, and source hints.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tabId": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "environmentMode": {
+          "default": "auto",
+          "type": "string",
+          "enum": ["auto", "dev", "prod"]
+        },
+        "pageType": {
+          "default": "auto",
+          "type": "string",
+          "enum": ["auto", "article", "landing", "product"]
+        },
+        "includeNetworkProbes": {
+          "default": true,
+          "type": "boolean"
+        },
+        "resetBaseline": {
+          "default": false,
+          "type": "boolean"
+        },
+        "includeSourceHints": {
+          "type": "boolean"
+        },
+        "format": {
+          "default": "both",
+          "type": "string",
+          "enum": ["json", "markdown", "both"]
+        }
+      },
+      "required": [
+        "environmentMode",
+        "pageType",
+        "includeNetworkProbes",
+        "resetBaseline",
+        "format"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "inquest_get_geo_report",
+    "description": "Retrieve the cached GEO audit report (and optional AI optimization advice) for a tab without re-running network probes.",
     "inputSchema": {
       "type": "object",
       "properties": {
