@@ -69,20 +69,31 @@ description: Inquest 4 大维度、15 项确定性 SEO 检查项参考，涵盖 
 
 基线按解析后的环境（`dev` 与 `prod`）独立隔离，因此在发布前运行 `environmentMode: 'prod'` 预检不会覆盖本地 `dev` 基线。若仅需在离线状态下评估当前 DOM，可传入 `includeNetworkProbes: false`；被跳过的网络检查项不会计入 diff 对比。
 
+## Google Search Console 集成
+
+开通 Inquest Pro 后，您可选地以只读 OAuth 权限（`webmasters.readonly`、`openid`、`email`）连接 **Google Search Console**，将真实搜索与索引数据与本地 15 项确定性检查结合验证：
+
+- **浏览器直连 Google 的隐私边界：** `https://id.judexlabs.com` 仅作为 OAuth 令牌代理，加密保存刷新令牌与关联的 Google 邮箱以按需签发短期访问令牌。所有 Search Analytics、URL Inspection 与 Sitemaps 请求均由您的浏览器直接发往 `googleapis.com` / `searchconsole.googleapis.com`，零站点列表、URL、搜索词或流量数据会经过 Judex Labs 服务器。
+- **多周期与优化前后对称对比：** 支持在 `7d`、`28d` 与 `90d` 时间窗间切换，或为路由标记优化基线日期 `baselineDate`（`YYYY-MM-DD`）。考虑 Search Console 存在短期数据定稿延迟，优化前后对比采用对称有效天数，在定稿天数不足时返回 `baselineStatus: 'too-recent'` 提示。
+- **机会词与交叉诊断：** 与本地检查项对应展示高曝光低点击词、接近首页的机会词、排名下滑告警、规范网址差异、抓取/访问异常、富结果错误与站点地图错误——绝不修改本地确定性 SEO 0–100 评分。
+- **`localhost` 与生产属性映射：** 调试本地开发服务器时，可将当前本地来源显式映射到一个已验证的 URL 前缀属性或域名属性（`sc-domain:`，需确认对应的生产 origin）。通过 MCP 调用时，未映射的 `localhost` 标签页绝不会枚举您账号下的完整属性列表。
+- **一键撤权断开：** 可随时在 **Options** 或 `https://id.judexlabs.com/account` 断开连接，系统会尽力吊销刷新令牌并删除加密令牌记录。
+
 ## 可选 BYOK AI SEO 建议
 
-如果在 Options 中配置了 OpenAI 兼容接口，可按需触发**纯文本** SEO 优化建议。与视觉 [AI 评审](/zh-cn/docs/workflows/ai-critique)不同，SEO 建议仅发送结构化 SEO 检查结果与片段上下文（`websiteContent`），**不会发送任何截图**。
+如果在 Options 中配置了 OpenAI 兼容接口，可按需触发**纯文本** SEO 优化建议。与视觉 [AI 评审](/zh-cn/docs/workflows/ai-critique)不同，SEO 建议仅发送结构化 SEO 检查结果与片段上下文（`websiteContent`），**不会发送任何截图**。当已连接 Google Search Console 时，紧凑的纯文本搜索指标、查询词与索引摘要**仅在您显式勾选开启后**才会一并发送（默认关闭）。
 
 ## 通过本地 MCP 运行
 
 通过回环 MCP Bridge 接入的编码 Agent 可以调用：
 
-- [`inquest_run_seo`](/zh-cn/docs/mcp/tools#inquest_run_seo) — 执行确定性 SEO 检查，支持 `includeNetworkProbes`、`environmentMode`、`pageType`、`resetBaseline` 与 `includeSourceHints`。
+- [`inquest_run_seo`](/zh-cn/docs/mcp/tools#inquest_run_seo) — 执行确定性 SEO 检查，支持 `includeNetworkProbes`、`includeGsc`、`gscWindowDays`、`gscBaselineDate`、`refreshGsc`、`environmentMode`、`pageType`、`resetBaseline` 与 `includeSourceHints`。
 - [`inquest_get_seo_report`](/zh-cn/docs/mcp/tools#inquest_get_seo_report) — 读取缓存的 SEO 报告（及可选 `includeAiAdvice`），不重新发起网络探测。
+- [`inquest_get_gsc_insights`](/zh-cn/docs/mcp/tools#inquest_get_gsc_insights) — 只读获取 Google Search Console 洞察（`windowDays`、`baselineDate`、`includeInspection`、`includeSitemaps`、`forceRefresh`），不修改缓存的 SEO 报告，也不会在未映射的 `localhost` 标签页上枚举属性列表。
 
 ## 相关指南
 
 - [GEO 审计](/zh-cn/docs/workflows/geo) — 评估 AI 爬虫访问策略、`Content-Usage` 信号、`llms.txt` 与 Markdown 发现、可引用性与可提取性。
-- [安全与权限](/zh-cn/docs/security-and-permissions) — 查看 SEO 与 GEO 网络探测及 BYOK 数据流向披露。
-- [MCP 工具参考](/zh-cn/docs/mcp/tools) — `inquest_run_seo` 与 `inquest_get_seo_report` 的完整参数说明。
+- [安全与权限](/zh-cn/docs/security-and-permissions) — 查看全部 8 项数据披露、Google Limited Use 声明与浏览器权限说明。
+- [MCP 工具参考](/zh-cn/docs/mcp/tools) — `inquest_run_seo`、`inquest_get_seo_report` 与 `inquest_get_gsc_insights` 的完整参数说明。
 - [审计](/zh-cn/docs/workflows/audit) — 运行核心视觉、布局、设计漂移与低质模板信号规则。

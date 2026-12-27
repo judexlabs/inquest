@@ -69,20 +69,31 @@ Select `pageType` to align checks with the page's role:
 
 Baselines are isolated per resolved environment (`dev` vs `prod`), so running a pre-launch `environmentMode: 'prod'` check will not overwrite your local `dev` baseline. Set `includeNetworkProbes: false` when you only want offline DOM evaluation without issuing same-origin fetches; skipped probe checks are excluded from diff comparisons.
 
+## Google Search Console Integration
+
+With Inquest Pro, you can optionally connect **Google Search Console** using read-only OAuth scope (`webmasters.readonly`, `openid`, `email`) to pair real search and indexing data with the 15 deterministic local checks:
+
+- **Direct browser-to-Google privacy boundary:** `https://id.judexlabs.com` acts solely as an OAuth token broker storing the encrypted refresh token and associated Google email to issue short-lived access tokens. All Search Analytics, URL Inspection, and Sitemaps requests flow directly between your browser and `googleapis.com` / `searchconsole.googleapis.com` — zero sites, URLs, queries, or traffic metrics reach Judex Labs servers.
+- **Period & before/after optimization comparisons:** Switch between `7d`, `28d`, and `90d` windows, or mark an optimization `baselineDate` (`YYYY-MM-DD`) on a route. Because Search Console has a short finalization delay, before/after comparisons use symmetric day windows and report `baselineStatus: 'too-recent'` until enough finalized days have elapsed.
+- **Query opportunities & cross-diagnostics:** Surface high-impressions/low-CTR queries, striking-distance queries, ranking drops, canonical mismatches, crawl/fetch issues, rich-result errors, and sitemap errors alongside the owning local checks — without modifying the deterministic 0–100 local SEO score.
+- **`localhost` to production mapping:** When inspecting a local dev server, map that local origin to one verified URL-prefix property or Domain Property (`sc-domain:`) with an explicit production origin. Over MCP, unmapped `localhost` tabs never enumerate your account's full property list.
+- **One-click revocation:** Disconnect anytime in **Options** or at `https://id.judexlabs.com/account` to revoke the refresh token (best-effort) and delete the encrypted token record.
+
 ## Optional BYOK AI SEO Suggestions
 
-If you configure an OpenAI-compatible endpoint in Options, you can trigger **text-only** SEO suggestions on demand. Unlike visual [AI Critique](/docs/workflows/ai-critique), SEO suggestions transmit only structured SEO findings and snippet context (`websiteContent`) — **no screenshot** is sent.
+If you configure an OpenAI-compatible endpoint in Options, you can trigger **text-only** SEO suggestions on demand. Unlike visual [AI Critique](/docs/workflows/ai-critique), SEO suggestions transmit only structured SEO findings and snippet context (`websiteContent`) — **no screenshot** is sent. When Google Search Console is connected, compact text-only Search Console metrics, queries, and index summaries are included **only when you explicitly enable the opt-in toggle** (disabled by default).
 
 ## Running via Local MCP
 
 Coding agents connected over the loopback MCP Bridge can invoke:
 
-- [`inquest_run_seo`](/docs/mcp/tools#inquest_run_seo) — Run deterministic SEO checks with optional `includeNetworkProbes`, `environmentMode`, `pageType`, `resetBaseline`, and `includeSourceHints`.
+- [`inquest_run_seo`](/docs/mcp/tools#inquest_run_seo) — Run deterministic SEO checks with optional `includeNetworkProbes`, `includeGsc`, `gscWindowDays`, `gscBaselineDate`, `refreshGsc`, `environmentMode`, `pageType`, `resetBaseline`, and `includeSourceHints`.
 - [`inquest_get_seo_report`](/docs/mcp/tools#inquest_get_seo_report) — Read the cached SEO report (and optional `includeAiAdvice`) without re-running network probes.
+- [`inquest_get_gsc_insights`](/docs/mcp/tools#inquest_get_gsc_insights) — Read-only Google Search Console insights (`windowDays`, `baselineDate`, `includeInspection`, `includeSitemaps`, `forceRefresh`) without mutating cached SEO reports or enumerating properties on unmapped `localhost` tabs.
 
 ## Related Guides
 
 - [GEO Audit](/docs/workflows/geo) — Evaluate AI crawler access, `Content-Usage` signals, `llms.txt` & Markdown discovery, citability, and extractability.
-- [Security & Permissions](/docs/security-and-permissions) — Review the SEO & GEO network probe and BYOK disclosure rows.
-- [MCP Tools Reference](/docs/mcp/tools) — Full parameter reference for `inquest_run_seo` and `inquest_get_seo_report`.
+- [Security & Permissions](/docs/security-and-permissions) — Review all 8 data disclosures, Google Limited Use terms, and browser permissions.
+- [MCP Tools Reference](/docs/mcp/tools) — Full parameter reference for `inquest_run_seo`, `inquest_get_seo_report`, and `inquest_get_gsc_insights`.
 - [Audit](/docs/workflows/audit) — Run the core visual, layout, design-drift, and slop rules.

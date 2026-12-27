@@ -30,8 +30,9 @@ Inquest connects over a local **Protocol v3 standard MCP JSON-RPC 2.0 transparen
 | `inquest_set_design_spec`      | Bind JSON `spec`, parse `rawText`, `lockCurrentPage`, or `clear` origin contract  | Updates per-origin stored contract   |
 | `inquest_get_review_notes`     | List pinned Review Notes on the route (`open`, `resolved`, or `all`)              | Read-only                            |
 | `inquest_resolve_review_notes` | Resolve or reopen Review Notes by ID with an optional resolution note             | Updates route note status            |
-| `inquest_run_seo`              | Run deterministic SEO audit with optional network probes and diff baseline        | Read-only (anonymous same-origin)    |
+| `inquest_run_seo`              | Run deterministic SEO audit with optional network probes, diff, and GSC data      | Read-only (anonymous same-origin)    |
 | `inquest_get_seo_report`       | Read cached SEO report and optional AI advice without re-running probes           | Read-only                            |
+| `inquest_get_gsc_insights`     | Read-only Search Console insights, URL Inspection, sitemaps, and diagnostics      | Read-only (direct Google API fetch)  |
 | `inquest_run_geo`              | Run deterministic GEO audit with optional network probes and diff baseline        | Read-only (anonymous same-origin)    |
 | `inquest_get_geo_report`       | Read cached GEO report and optional AI advice without re-running probes           | Read-only                            |
 

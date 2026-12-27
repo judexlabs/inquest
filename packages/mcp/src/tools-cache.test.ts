@@ -226,10 +226,10 @@ describe('tools-cache', () => {
     }
   });
 
-  it('loadBootstrapTools returns all 18 tools with valid object inputSchemas', () => {
+  it('loadBootstrapTools returns all 19 tools with valid object inputSchemas', () => {
     const tools = loadBootstrapTools();
 
-    expect(tools).toHaveLength(18);
+    expect(tools).toHaveLength(19);
 
     for (const tool of tools) {
       expect(typeof tool.name).toBe('string');

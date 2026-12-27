@@ -331,7 +331,7 @@ describe('inquest-mcp CLI bundle', () => {
     expect(bootstrapStat.isFile()).toBe(true);
   });
 
-  it('auto-creates 0600 bridge config on clean HOME, serves 18 tools, never prints token, and returns EXTENSION_NOT_CONNECTED', async () => {
+  it('auto-creates 0600 bridge config on clean HOME, serves 19 tools, never prints token, and returns EXTENSION_NOT_CONNECTED', async () => {
     expect(cleanSession.exitCode).toBe(0);
     expect(cleanSession.stdoutLines.length).toBeGreaterThanOrEqual(3);
 
@@ -373,6 +373,7 @@ describe('inquest-mcp CLI bundle', () => {
       'inquest_get_design_spec',
       'inquest_get_dossier',
       'inquest_get_geo_report',
+      'inquest_get_gsc_insights',
       'inquest_get_page_state',
       'inquest_get_review_notes',
       'inquest_get_seo_report',

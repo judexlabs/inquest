@@ -36,7 +36,7 @@
       "transmittedOffDevice": "Yes — user browser ↔ active site only (zero Judex Labs reporting)"
     },
     {
-      "dataProcessed": "Text-only structured SEO or GEO findings and snippet context (websiteContent; no screenshot)",
+      "dataProcessed": "Text-only structured SEO or GEO findings and snippet context (websiteContent; no screenshot), plus text-only Google Search Console metrics, queries, and index summaries only when explicitly opted in by the user",
       "destination": "User-configured OpenAI-compatible API endpoint",
       "featureMode": "Optional BYOK AI SEO & GEO Suggestions",
       "transmittedOffDevice": "Yes — only when explicitly configured and triggered by user"
@@ -46,6 +46,12 @@
       "destination": "https://id.judexlabs.com (Judex Labs)",
       "featureMode": "Optional Judex Labs Account & Pro License",
       "transmittedOffDevice": "Yes — only when user signs in to start a trial or activate Pro"
+    },
+    {
+      "dataProcessed": "Read-only OAuth scope (webmasters.readonly, openid, email): (a) encrypted Google OAuth refresh token and associated Google email brokered only to issue short-lived access tokens (zero webpage DOM, GSC sites, URLs, queries, or traffic data on Judex Labs servers); (b) read-only Search Analytics, URL Inspection, and Sitemaps fetched directly by the browser",
+      "destination": "https://id.judexlabs.com (encrypted refresh-token broker only); https://www.googleapis.com and https://searchconsole.googleapis.com (direct read-only GSC API queries)",
+      "featureMode": "Optional Google Search Console Integration",
+      "transmittedOffDevice": "Yes — only when user connects Google Search Console"
     }
   ],
   "errorCodes": [
@@ -367,6 +373,19 @@
       "name": "inquest_get_geo_report"
     },
     {
+      "description": "Read-only Google Search Console insights for a tab (clicks, impressions, CTR, position, top queries, URL Inspection, sitemaps, opportunities, and SEO cross-diagnostics). Requires Inquest Pro and a connected GSC account; unmapped localhost tabs never enumerate properties.",
+      "inputKeys": [
+        "baselineDate",
+        "forceRefresh",
+        "format",
+        "includeInspection",
+        "includeSitemaps",
+        "tabId",
+        "windowDays"
+      ],
+      "name": "inquest_get_gsc_insights"
+    },
+    {
       "description": "Read cached Inquest state for a tab (probe, verdict summary, dossier readiness, design spec summary, review notes summary, SEO/GEO summaries, theme preview, optional AI critique).",
       "inputKeys": [
         "format",
@@ -466,13 +485,17 @@
       "name": "inquest_run_geo"
     },
     {
-      "description": "Run deterministic 15-check SEO audit on a tab (crawlability, metadata, structured data, rendering parity) with optional same-origin anonymous network probes, environment mode (auto/dev/prod), pageType (auto/article/landing/product), baseline diff, and source hints.",
+      "description": "Run deterministic 15-check SEO audit on a tab (crawlability, metadata, structured data, rendering parity) with optional same-origin anonymous network probes, environment mode (auto/dev/prod), pageType (auto/article/landing/product), baseline diff, source hints, and optional Google Search Console enrichment.",
       "inputKeys": [
         "environmentMode",
         "format",
+        "gscBaselineDate",
+        "gscWindowDays",
+        "includeGsc",
         "includeNetworkProbes",
         "includeSourceHints",
         "pageType",
+        "refreshGsc",
         "resetBaseline",
         "tabId"
       ],
@@ -498,7 +521,7 @@
       "type": "permissions"
     },
     {
-      "justification": "Reads the active tab's URL and title to determine whether the page is inspectable (skipping restricted browser/store URLs), updates panel context when switching tabs, captures the visible tab screenshot only when explicitly requested for optional AI critique or a paired local Agent, and handles optional account sign-in handoff on id.judexlabs.com and checkout completion detection.",
+      "justification": "Reads the active tab's URL and title to determine whether the page is inspectable (skipping restricted browser/store URLs), updates panel context when switching tabs, captures the visible tab screenshot only when explicitly requested for optional AI critique or a paired local Agent, and handles optional account sign-in handoff, optional Google Search Console OAuth callback handoff on id.judexlabs.com, and checkout completion detection.",
       "permission": "tabs",
       "type": "permissions"
     },
@@ -513,7 +536,7 @@
       "type": "permissions"
     },
     {
-      "justification": "Saves user preferences locally (language, appearance theme, floating toolbar mode, pinned origins, optional BYOK AI configuration, and optional local Agent bridge settings), as well as optional OAuth session tokens, cached JWKS public keys, and the signed entitlement ticket.",
+      "justification": "Saves user preferences locally (language, appearance theme, floating toolbar mode, pinned origins, optional BYOK AI configuration, and optional local Agent bridge settings), optional Google Search Console local origin mappings, optimization baseline dates, and AI opt-in preference, as well as optional OAuth session tokens, session-only short-lived Google access tokens, cached JWKS public keys, and the signed entitlement ticket.",
       "permission": "storage",
       "type": "permissions"
     },
@@ -528,7 +551,7 @@
       "type": "host_permissions"
     },
     {
-      "justification": "Allows developers to audit, probe, highlight, and preview theme adjustments on any HTTPS website they open directly from the persistent Side Panel, and to send optional BYOK AI critique requests to the HTTPS endpoint configured by the user.",
+      "justification": "Allows developers to audit, probe, highlight, and preview theme adjustments on any HTTPS website they open directly from the persistent Side Panel, to send optional BYOK AI critique requests to the HTTPS endpoint configured by the user, and, after the user connects Google Search Console, to fetch read-only search and indexing data directly from googleapis.com and searchconsole.googleapis.com.",
       "permission": "https://*/*",
       "type": "host_permissions"
     }

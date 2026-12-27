@@ -7,7 +7,7 @@ description: Overview of the Inquest MV3 browser extension — a deterministic U
 
 Inquest (latest submitted release: <ProductVersion product="inquest" artifact="extension" />; live Chrome Web Store build: <ProductVersion product="inquest" artifact="liveChrome" />) is the **Judge & Correction Layer** for live webpages. Instead of running a headless browser or guessing from source code, Inquest inspects the actual rendered DOM inside your browser — preserving authentication state, open modals, runtime fonts, and local dev server sessions.
 
-Core audits, Element Probe, and Theme Sandbox run locally in the browser with zero backend telemetry. Optional cloud sign-in (`https://id.judexlabs.com`) is used only when you opt into a trial or Pro license.
+Core audits, Element Probe, and Theme Sandbox run locally in the browser with zero backend telemetry. Optional cloud sign-in (`https://id.judexlabs.com`) is used only when you opt into a trial or Pro license (and, if you connect Google Search Console, solely to broker encrypted OAuth refresh tokens while Search Console queries flow directly between your browser and Google APIs).
 
 ## What Inquest Checks
 
@@ -61,4 +61,4 @@ See the [Rule Reference](/docs/rules) for all <UpstreamCount source="inquest-mcp
 
 - Check installation versions and browser support in [Installation](/docs/installation).
 - Run your first audit loop on `localhost` in [Quick Start](/docs/quick-start).
-- Review all 7 data disclosures, 8 permissions, and 3 certifications in [Security & Permissions](/docs/security-and-permissions).
+- Review all 8 data disclosures, 8 permissions, and 3 certifications in [Security & Permissions](/docs/security-and-permissions).

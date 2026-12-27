@@ -1,6 +1,6 @@
 ---
 title: MCP Tools Reference
-description: Complete schema reference for all 18 inquest_* MCP tools exposed by @judexlabs/inquest-mcp, including parameters, defaults, returns, and page impact.
+description: Complete schema reference for all 19 inquest_* MCP tools exposed by @judexlabs/inquest-mcp, including parameters, defaults, returns, and page impact.
 ---
 
 `@judexlabs/inquest-mcp` registers **<UpstreamCount source="inquest-mcp" metric="mcpTools" />** `inquest_*` tools over stdio MCP. Every tool returns human-readable Markdown, structured JSON, or both (controlled by `format` where supported). On errors, tools return `isError: true` with `[McpErrorCode] <message>` and actionable remediation guidance.
@@ -29,6 +29,7 @@ description: Complete schema reference for all 18 inquest_* MCP tools exposed by
 | [`inquest_resolve_review_notes`](#inquest_resolve_review_notes) | `15s` | Updates Review Note status on route |
 | [`inquest_run_seo`](#inquest_run_seo) | `30s` | Optional same-origin anonymous probes; read-only DOM |
 | [`inquest_get_seo_report`](#inquest_get_seo_report) | `15s` | Read-only (cached report, zero network probes) |
+| [`inquest_get_gsc_insights`](#inquest_get_gsc_insights) | `30s` | Read-only (direct Google API fetch; no SEO cache mutation) |
 | [`inquest_run_geo`](#inquest_run_geo) | `30s` | Optional same-origin anonymous probes; read-only DOM |
 | [`inquest_get_geo_report`](#inquest_get_geo_report) | `15s` | Read-only (cached report, zero network probes) |
 
@@ -247,13 +248,17 @@ Mark one or more pinned Review Notes on the target tab route as resolved or reop
 
 ## `inquest_run_seo`
 
-Run the deterministic <UpstreamCount source="inquest-mcp" metric="seoChecks" />-check [SEO Audit](/docs/workflows/seo) (crawlability, metadata, structured data, rendering parity) on a tab with optional same-origin anonymous network probes, environment mode, baseline diff, and source hints.
+Run the deterministic <UpstreamCount source="inquest-mcp" metric="seoChecks" />-check [SEO Audit](/docs/workflows/seo) (crawlability, metadata, structured data, rendering parity) on a tab with optional same-origin anonymous network probes, environment mode, baseline diff, source hints, and optional Google Search Console enrichment.
 
 - **Parameters:**
   - `tabId` (`number`, optional)
   - `environmentMode` (`'auto' | 'dev' | 'prod'`, default `'auto'`) — Control development vs. production crawlability expectations.
   - `pageType` (`'auto' | 'article' | 'landing' | 'product'`, default `'auto'`) — Choose the page-type audit profile (`auto` infers it from the active page's metadata and structure).
   - `includeNetworkProbes` (`boolean`, default `true`) — When enabled, performs anonymous same-origin fetches (`credentials: 'omit'`, `cache: 'no-store'`) for raw HTML, `/robots.txt`, and sitemap.
+  - `includeGsc` (`boolean`, optional) — When omitted, follows `includeNetworkProbes` and enriches the report only if Google Search Console is already connected in Inquest.
+  - `gscWindowDays` (`7 | 28 | 90`, optional) — Override the Search Analytics lookback window.
+  - `gscBaselineDate` (`string | null`, optional, `YYYY-MM-DD`) — Override the route's saved optimization baseline date for symmetric before/after comparison.
+  - `refreshGsc` (`boolean`, optional) — Bypass cached Search Console responses when refreshing metrics.
   - `includeSourceHints` (`boolean`, optional) — Include detected component/framework hints where available.
   - `resetBaseline` (`boolean`, default `false`) — Reset the saved SEO baseline for the resolved environment slot before computing diff.
   - `format` (`'json' | 'markdown' | 'both'`, default `'both'`)
@@ -272,6 +277,23 @@ Retrieve the cached SEO audit report (and optional AI optimization advice) for a
   - `format` (`'json' | 'markdown' | 'both'`, default `'both'`)
 - **Return shape:** Cached SEO report and optional text-only advice plus `resolvedTab: McpResolvedTab`.
 - **Page impact:** Read-only (zero network probes).
+
+---
+
+## `inquest_get_gsc_insights`
+
+Read-only Google Search Console insights for a tab (clicks, impressions, CTR, position, top queries, URL Inspection, sitemaps, opportunities, and SEO cross-diagnostics). Requires Inquest Pro and a connected GSC account; unmapped `localhost` tabs never enumerate properties.
+
+- **Parameters:**
+  - `tabId` (`number`, optional)
+  - `windowDays` (`7 | 28 | 90`, default `28`) — Search Analytics comparison window length.
+  - `baselineDate` (`string | null`, optional, `YYYY-MM-DD`) — Optional optimization date for symmetric before/after comparison; omitted reuses the route's saved baseline.
+  - `includeInspection` (`boolean`, default `true`) — Fetch URL Inspection verdict, canonical comparison, crawl state, and rich results when available.
+  - `includeSitemaps` (`boolean`, default `true`) — Fetch submitted sitemap status and error counts.
+  - `forceRefresh` (`boolean`, default `false`) — Bypass the session cache (keep `false` during rapid edits to preserve API quota).
+  - `format` (`'json' | 'markdown' | 'both'`, default `'both'`)
+- **Return shape:** `{ status, externalMetrics, remediationHint?, localOrigin?, resolvedTab }`, where `status` is one of `'ok'`, `'not_configured'`, `'disconnected'`, `'reconnect_required'`, `'local_origin_unmapped'`, or `'no_matching_property'`. Never includes the user's full Search Console property list.
+- **Page impact:** Read-only (direct browser requests to `googleapis.com` / `searchconsole.googleapis.com`; does not mutate cached SEO reports).
 
 ---
 

@@ -31,7 +31,7 @@ Native installs for Antigravity, Claude Code, Codex, DeepSeek Harness (`dsh`), C
 | **`@judexlabs/inquest-mcp`**        | **MIT** (this repo + npm)      | Free             | Local `127.0.0.1` stdio MCP relay (Protocol v3 JSON-RPC 2.0) and `dsh` bundle                                   |
 | **`plugins/inquest`**               | **MIT** (this repo)            | Free             | Canonical `inquest` skill, `AGENTS.md` rule, and native harness manifests                                       |
 | **Inquest Free** (Chrome Extension) | Proprietary (Chrome Web Store) | **$0 forever**   | 18 DOM rules, Element Probe, Page Dossier, Theme Sandbox, 10 MCP tools — no account required                    |
-| **Inquest Pro** (Chrome Extension)  | Proprietary (Chrome Web Store) | **$19 one-time** | `DESIGN.md` drift (4 rules), Review Notes, 15-check SEO + 15-check GEO, BYOK AI, all 18 MCP tools (7-day trial) |
+| **Inquest Pro** (Chrome Extension)  | Proprietary (Chrome Web Store) | **$19 one-time** | `DESIGN.md` drift (4 rules), Review Notes, 15-check SEO + 15-check GEO, BYOK AI, all 19 MCP tools (7-day trial) |
 
 **Verify zero telemetry in 10 seconds:** Open `chrome://extensions` → Developer mode → **Inquest** → **Inspect views: service worker** → **DevTools** → Network tab (**Preserve log**). Run a local Audit or Probe and confirm zero outbound requests go to `judexlabs.com`. Full disclosures: [`judexlabs.com/privacy/inquest`](https://judexlabs.com/privacy/inquest).
 
@@ -48,7 +48,7 @@ Native installs for Antigravity, Claude Code, Codex, DeepSeek Harness (`dsh`), C
 | :---------------------------------- | :----------------------------------------------------------------------------------------------------------------- |
 | Quick start & workflows             | [inquest.judexlabs.com/docs/quick-start](https://inquest.judexlabs.com/docs/quick-start)                           |
 | Rules reference (22 DOM checks)     | [inquest.judexlabs.com/docs/rules](https://inquest.judexlabs.com/docs/rules)                                       |
-| All 18 MCP tools                    | [inquest.judexlabs.com/docs/mcp/tools](https://inquest.judexlabs.com/docs/mcp/tools)                               |
+| All 19 MCP tools                    | [inquest.judexlabs.com/docs/mcp/tools](https://inquest.judexlabs.com/docs/mcp/tools)                               |
 | Loopback pairing & troubleshooting  | [inquest.judexlabs.com/docs/mcp/pairing](https://inquest.judexlabs.com/docs/mcp/pairing)                           |
 | SEO audit (15 checks)               | [inquest.judexlabs.com/docs/workflows/seo](https://inquest.judexlabs.com/docs/workflows/seo)                       |
 | GEO audit (15 checks)               | [inquest.judexlabs.com/docs/workflows/geo](https://inquest.judexlabs.com/docs/workflows/geo)                       |

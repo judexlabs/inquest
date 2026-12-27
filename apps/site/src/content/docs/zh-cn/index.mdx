@@ -7,7 +7,7 @@ description: Inquest MV3 浏览器扩展概览——覆盖 Popup、Side Panel、
 
 Inquest（最新提交版本：<ProductVersion product="inquest" artifact="extension" />；Chrome Web Store 当前线上版本：<ProductVersion product="inquest" artifact="liveChrome" />）是面向实时网页的**判定与修正层（Judge & Correction Layer）**。它无需启动无头浏览器，也不依赖源码猜测，而是直接在浏览器中检查实际渲染后的 DOM——完整保留当前登录态、已打开的弹窗、运行时字体与本地开发服务器会话。
 
-核心审计、Element Probe 与 Theme Sandbox 均在浏览器本地执行，零后端遥测。可选的云端账户登录（`https://id.judexlabs.com`）仅在您主动开启试用或激活 Pro 许可时使用。
+核心审计、Element Probe 与 Theme Sandbox 均在浏览器本地执行，零后端遥测。可选的云端账户登录（`https://id.judexlabs.com`）仅在您主动开启试用或激活 Pro 许可时使用（若您进一步连接 Google Search Console，也仅用于代理加密 OAuth 刷新令牌，所有搜索数据请求均由浏览器直连 Google API）。
 
 ## Inquest 检查内容
 
@@ -61,4 +61,4 @@ Inquest 将 <UpstreamCount source="inquest-mcp" metric="rules" /> 条确定性�
 
 - 在[安装说明](/zh-cn/docs/installation)中查看线上版本与最新提交版本说明。
 - 按照[快速开始](/zh-cn/docs/quick-start)在 `localhost` 上完成首次审计闭环。
-- 在[安全与权限](/zh-cn/docs/security-and-permissions)中了解全部 7 项数据披露、8 项权限与 3 项数据使用承诺。
+- 在[安全与权限](/zh-cn/docs/security-and-permissions)中了解全部 8 项数据披露、8 项权限与 3 项数据使用承诺。

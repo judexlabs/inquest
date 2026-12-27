@@ -1,6 +1,6 @@
 ---
 title: MCP 工具参考
-description: "@judexlabs/inquest-mcp 暴露的全部 18 个 inquest_* MCP 工具的完整 Schema 参考，涵盖参数、默认值、返回值结构与页面影响。"
+description: "@judexlabs/inquest-mcp 暴露的全部 19 个 inquest_* MCP 工具的完整 Schema 参考，涵盖参数、默认值、返回值结构与页面影响。"
 ---
 
 `@judexlabs/inquest-mcp` 通过 stdio MCP 注册了 **<UpstreamCount source="inquest-mcp" metric="mcpTools" />** 个 `inquest_*` 工具。每个工具均支持返回可读的 Markdown、结构化 JSON 或两者兼有（在支持该参数的工具上通过 `format` 控制）。发生错误时，工具会返回 `isError: true`，附带 `[McpErrorCode] <message>` 以及可执行的修复指引。
@@ -29,6 +29,7 @@ description: "@judexlabs/inquest-mcp 暴露的全部 18 个 inquest_* MCP 工具
 | [`inquest_resolve_review_notes`](#inquest_resolve_review_notes) | `15s` | 更新当前路由的 Review Notes 状态 |
 | [`inquest_run_seo`](#inquest_run_seo) | `30s` | 可选同源匿名探测；DOM 只读 |
 | [`inquest_get_seo_report`](#inquest_get_seo_report) | `15s` | 只读（读取缓存报告，零网络探测） |
+| [`inquest_get_gsc_insights`](#inquest_get_gsc_insights) | `30s` | 只读（浏览器直连 Google API；不修改 SEO 缓存） |
 | [`inquest_run_geo`](#inquest_run_geo) | `30s` | 可选同源匿名探测；DOM 只读 |
 | [`inquest_get_geo_report`](#inquest_get_geo_report) | `15s` | 只读（读取缓存报告，零网络探测） |
 
@@ -247,13 +248,17 @@ description: "@judexlabs/inquest-mcp 暴露的全部 18 个 inquest_* MCP 工具
 
 ## `inquest_run_seo`
 
-在目标标签页上执行确定性 <UpstreamCount source="inquest-mcp" metric="seoChecks" /> 项 [SEO 审计](/zh-cn/docs/workflows/seo)（可抓取性、元数据、结构化数据与渲染一致性），支持可选的同源匿名网络探测、环境模式、基线对比与源码线索。
+在目标标签页上执行确定性 <UpstreamCount source="inquest-mcp" metric="seoChecks" /> 项 [SEO 审计](/zh-cn/docs/workflows/seo)（可抓取性、元数据、结构化数据与渲染一致性），支持可选的同源匿名网络探测、环境模式、基线对比、源码线索与可选 Google Search Console 数据增强。
 
 - **参数：**
   - `tabId`（`number`，可选）
   - `environmentMode`（`'auto' | 'dev' | 'prod'`，默认 `'auto'`）— 控制本地开发或生产环境的抓取预期。
   - `pageType`（`'auto' | 'article' | 'landing' | 'product'`，默认 `'auto'`）— 选择与页面定位匹配的审计模式（`auto` 会根据页面公开元数据与结构自动推断）。
   - `includeNetworkProbes`（`boolean`，默认 `true`）— 启用时仅向当前活动页面同源发起匿名请求（`credentials: 'omit'`、`cache: 'no-store'`），拉取原始 HTML、`/robots.txt` 与站点地图。
+  - `includeGsc`（`boolean`，可选）— 省略时跟随 `includeNetworkProbes`，且仅在 Inquest 已连接 Google Search Console 时拉取增强数据。
+  - `gscWindowDays`（`7 | 28 | 90`，可选）— 覆盖 Search Analytics 回溯时间窗。
+  - `gscBaselineDate`（`string | null`，可选，`YYYY-MM-DD`）— 覆盖该路由保存的优化基线日期，执行对称前后对比。
+  - `refreshGsc`（`boolean`，可选）— 刷新指标时绕过会话缓存。
   - `includeSourceHints`（`boolean`，可选）— 附带检测到的组件或框架线索。
   - `resetBaseline`（`boolean`，默认 `false`）— 在计算差异前重置当前环境槽位保存的 SEO 基线。
   - `format`（`'json' | 'markdown' | 'both'`，默认 `'both'`）
@@ -272,6 +277,23 @@ description: "@judexlabs/inquest-mcp 暴露的全部 18 个 inquest_* MCP 工具
   - `format`（`'json' | 'markdown' | 'both'`，默认 `'both'`）
 - **返回结构：** 已缓存的 SEO 报告与可选纯文本建议，以及 `resolvedTab: McpResolvedTab`。
 - **页面影响：** 只读（零网络探测）。
+
+---
+
+## `inquest_get_gsc_insights`
+
+只读获取目标标签页的 Google Search Console 洞察（点击量、曝光量、CTR、平均排名、热门查询词、URL Inspection、站点地图、机会词与 SEO 交叉诊断）。需要开通 Inquest Pro 并连接 GSC 账号；未映射的 `localhost` 标签页绝不会枚举属性列表。
+
+- **参数：**
+  - `tabId`（`number`，可选）
+  - `windowDays`（`7 | 28 | 90`，默认 `28`）— Search Analytics 对比时间窗长度。
+  - `baselineDate`（`string | null`，可选，`YYYY-MM-DD`）— 可选的优化日期，用于执行对称前后对比；省略时沿用该路由已保存的基线。
+  - `includeInspection`（`boolean`，默认 `true`）— 获取 URL Inspection 索引裁决、规范网址对比、抓取状态与富结果摘要。
+  - `includeSitemaps`（`boolean`，默认 `true`）— 获取已提交站点地图状态与错误统计。
+  - `forceRefresh`（`boolean`，默认 `false`）— 绕过会话缓存（高频编辑时建议保持 `false` 以保护 API 配额）。
+  - `format`（`'json' | 'markdown' | 'both'`，默认 `'both'`）
+- **返回结构：** `{ status, externalMetrics, remediationHint?, localOrigin?, resolvedTab }`，其中 `status` 为 `'ok'`、`'not_configured'`、`'disconnected'`、`'reconnect_required'`、`'local_origin_unmapped'` 或 `'no_matching_property'` 之一。绝不返回用户的完整 Search Console 属性列表。
+- **页面影响：** 只读（浏览器直接请求 `googleapis.com` / `searchconsole.googleapis.com`；不修改缓存的 SEO 报告）。
 
 ---
 

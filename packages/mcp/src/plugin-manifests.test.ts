@@ -43,6 +43,7 @@ const ALL_TOOL_NAMES = [
   'inquest_resolve_review_notes',
   'inquest_run_seo',
   'inquest_get_seo_report',
+  'inquest_get_gsc_insights',
   'inquest_run_geo',
   'inquest_get_geo_report',
 ] as const;
@@ -89,7 +90,7 @@ function parseFrontmatterBlock(content: string) {
 }
 
 describe('plugins/inquest canonical skill, rule, brand assets, and README', () => {
-  it('defines SKILL.md with valid frontmatter, <= 120 lines, 7 reference routes, and all 18 tools', () => {
+  it('defines SKILL.md with valid frontmatter, <= 120 lines, 7 reference routes, and all 19 tools', () => {
     const skillPath = path.join(SKILL_DIR, 'SKILL.md');
     const raw = fs.readFileSync(skillPath, 'utf8');
     const frontmatter = parseFrontmatterBlock(raw);
@@ -522,19 +523,21 @@ describe('@judexlabs/inquest-mcp package metadata, DSH patch, and README', () =>
 
     expect(fs.existsSync(bootstrapToolsPath)).toBe(true);
 
-    const bootstrapTools = JSON.parse(fs.readFileSync(bootstrapToolsPath, 'utf8')) as Array<{
+    const bootstrapToolsRaw = fs.readFileSync(bootstrapToolsPath, 'utf8');
+    const bootstrapTools = JSON.parse(bootstrapToolsRaw) as Array<{
       name?: unknown;
       description?: unknown;
       inputSchema?: unknown;
     }>;
 
     expect(Array.isArray(bootstrapTools)).toBe(true);
-    expect(bootstrapTools).toHaveLength(18);
+    expect(bootstrapTools).toHaveLength(19);
 
     const bootstrapToolNames = bootstrapTools.map((tool) => tool.name);
 
     expect(bootstrapToolNames).toContain('inquest_run_seo');
     expect(bootstrapToolNames).toContain('inquest_get_seo_report');
+    expect(bootstrapToolNames).toContain('inquest_get_gsc_insights');
     expect(bootstrapToolNames).toContain('inquest_run_geo');
     expect(bootstrapToolNames).toContain('inquest_get_geo_report');
     expect(bootstrapToolNames).not.toContain('inquest_run_seo_geo');
@@ -586,8 +589,13 @@ describe('@judexlabs/inquest-mcp package metadata, DSH patch, and README', () =>
       'curia-entitlement+jwt',
       '@judexlabs/curia-contract',
       'better-auth',
+      'buildGscCrossDiagnostics',
+      'detectGscOpportunities',
+      'createCuriaGscTokenProvider',
+      'GSC_TOKEN_ENCRYPTION_KEY',
     ]) {
       expect(cliBundle).not.toContain(forbiddenToken);
+      expect(bootstrapToolsRaw).not.toContain(forbiddenToken);
     }
 
     const urlCheckedPaths = [

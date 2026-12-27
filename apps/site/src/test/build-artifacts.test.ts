@@ -235,7 +235,7 @@ describe('built artifacts, sitemap, headers, and Pagefind', () => {
 });
 
 describe('llms.txt and llms-full.txt corpora', () => {
-  it('expands all custom MDX tags and includes all 22 rule IDs, 18 MCP tools, and clean /docs/rules/ links', () => {
+  it('expands all custom MDX tags and includes all 22 rule IDs, 19 MCP tools, and clean /docs/rules/ links', () => {
     const llmsIndex = readDistFile('llms.txt');
     const llmsFull = readDistFile('llms-full.txt');
     const combined = `${llmsIndex}\n${llmsFull}`;
@@ -268,7 +268,7 @@ describe('llms.txt and llms-full.txt corpora', () => {
       expect(llmsFull, `llms-full.txt missing rule ${rule.id}`).toContain(rule.id);
     }
 
-    expect(INQUEST_SITE_DATA.mcpTools).toHaveLength(18);
+    expect(INQUEST_SITE_DATA.mcpTools).toHaveLength(19);
 
     for (const tool of INQUEST_SITE_DATA.mcpTools) {
       expect(llmsFull, `llms-full.txt missing MCP tool ${tool.name}`).toContain(tool.name);
