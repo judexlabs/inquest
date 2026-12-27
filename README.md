@@ -40,7 +40,7 @@ Native installs for Antigravity, Claude Code, Codex, DeepSeek Harness (`dsh`), C
 - **22 deterministic live-DOM rules:** Zero-token layout, overflow, contrast, `visual-order`, `slop`, and `design-drift` checks inside your live tab (including `localhost` and authenticated pages).
 - **Element Probe & Review Notes (`Alt+Shift+P`):** Measure geometry, spacing guides, typography, and component source hints; pin anchored Review Notes directly on the page for your agent.
 - **DESIGN.md drift & WCAG Theme Sandbox:** Bind `DESIGN.md` tokens to catch visual drift and preview WCAG-guarded palette themes with instant restore.
-- **Independent SEO & GEO audits (15 + 15 checks) & 18-tool MCP bridge:** Score technical SEO (4 dimensions) and AI-search readiness (5 dimensions) with raw HTML parity, `/robots.txt`, `/llms.txt`, and JSON-LD while bridging coding agents over a first-pair-locked `127.0.0.1` WebSocket.
+- **Independent SEO & GEO audits (15 + 15 checks) & 19-tool MCP bridge:** Score technical SEO (4 dimensions) and AI-search readiness (5 dimensions) with raw HTML parity, `/robots.txt`, `/llms.txt`, and JSON-LD while bridging coding agents over a first-pair-locked `127.0.0.1` WebSocket.
 
 ## Documentation
 
