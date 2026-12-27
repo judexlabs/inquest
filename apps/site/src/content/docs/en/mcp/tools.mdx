@@ -263,7 +263,7 @@ Run the deterministic <UpstreamCount source="inquest-mcp" metric="seoChecks" />-
   - `resetBaseline` (`boolean`, default `false`) — Reset the saved SEO baseline for the resolved environment slot before computing diff.
   - `format` (`'json' | 'markdown' | 'both'`, default `'both'`)
 - **Return shape:** Structured SEO report (score, prioritized checks, optional baseline diff, and `sourceHint` entries) plus `resolvedTab: McpResolvedTab`.
-- **Page impact:** Read-only DOM inspection; optional anonymous requests strictly to the active tab's own origin.
+- **Page impact:** Read-only DOM inspection; optional anonymous requests strictly to the active tab's own origin, and, when GSC is connected and `includeGsc` is active, direct read-only requests to `googleapis.com` / `searchconsole.googleapis.com`.
 
 ---
 

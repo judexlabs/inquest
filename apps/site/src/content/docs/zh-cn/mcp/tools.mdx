@@ -263,7 +263,7 @@ description: "@judexlabs/inquest-mcp 暴露的全部 19 个 inquest_* MCP 工具
   - `resetBaseline`（`boolean`，默认 `false`）— 在计算差异前重置当前环境槽位保存的 SEO 基线。
   - `format`（`'json' | 'markdown' | 'both'`，默认 `'both'`）
 - **返回结构：** 结构化 SEO 报告（评分、按优先级排列的检查项、可选基线 diff 与 `sourceHint` 条目）及 `resolvedTab: McpResolvedTab`。
-- **页面影响：** DOM 只读；可选匿名请求严格限定于当前活动标签页的同源站点。
+- **页面影响：** DOM 只读；可选匿名请求严格限定于当前活动标签页的同源站点，且当已连接 GSC 并启用 `includeGsc` 时，会直接向 `googleapis.com` / `searchconsole.googleapis.com` 发起只读请求。
 
 ---
 

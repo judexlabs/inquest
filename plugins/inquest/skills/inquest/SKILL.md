@@ -14,27 +14,27 @@ Inquest connects over a local **Protocol v3 standard MCP JSON-RPC 2.0 transparen
 
 ## Tools Quick Reference
 
-| Tool                           | Purpose                                                                           | Page Impact                          |
-| ------------------------------ | --------------------------------------------------------------------------------- | ------------------------------------ |
-| `inquest_list_tabs`            | List authorized inspectable tabs (`localhost` + allowlisted origins)              | Read-only                            |
-| `inquest_get_page_state`       | Read cached verdict, dossier, Design Spec, Review Notes, Probe, theme, AI status  | Read-only                            |
-| `inquest_run`                  | Run deterministic layout, visual, contrast, design-drift, and slop audit          | Overlay if `showOverlay: true`       |
-| `inquest_get_dossier`          | Extract `PageDossier` palette, `:root` tokens, typography, and regions            | Read-only                            |
-| `inquest_probe_element`        | Inspect live pinned Probe element (omit `selector`) or a CSS selector             | Highlight if `highlight: true`       |
-| `inquest_capture_viewport`     | Capture JPEG screenshot of the active authorized tab                              | Read-only (hides overlay by default) |
-| `inquest_focus_target`         | Scroll to and highlight one `findingId` or `selector`                             | Scrolls & highlights target          |
-| `inquest_clear_overlay`        | Clear overlays, highlights, Probe, and theme preview (`clearNotes` default false) | Clears injected UI                   |
-| `inquest_preview_theme`        | Preview a preset or partial WCAG-guarded theme patch and return `:root` CSS       | Injects preview stylesheet           |
-| `inquest_restore_theme`        | Remove active temporary theme preview stylesheet and attributes                   | Restores original theme              |
-| `inquest_get_design_spec`      | Read the bound `DesignSpec` contract for the target tab origin                    | Read-only                            |
-| `inquest_set_design_spec`      | Bind JSON `spec`, parse `rawText`, `lockCurrentPage`, or `clear` origin contract  | Updates per-origin stored contract   |
-| `inquest_get_review_notes`     | List pinned Review Notes on the route (`open`, `resolved`, or `all`)              | Read-only                            |
-| `inquest_resolve_review_notes` | Resolve or reopen Review Notes by ID with an optional resolution note             | Updates route note status            |
-| `inquest_run_seo`              | Run deterministic SEO audit with optional network probes, diff, and GSC data      | Read-only (anonymous same-origin)    |
-| `inquest_get_seo_report`       | Read cached SEO report and optional AI advice without re-running probes           | Read-only                            |
-| `inquest_get_gsc_insights`     | Read-only Search Console insights, URL Inspection, sitemaps, and diagnostics      | Read-only (direct Google API fetch)  |
-| `inquest_run_geo`              | Run deterministic GEO audit with optional network probes and diff baseline        | Read-only (anonymous same-origin)    |
-| `inquest_get_geo_report`       | Read cached GEO report and optional AI advice without re-running probes           | Read-only                            |
+| Tool                           | Purpose                                                                           | Page Impact                                            |
+| ------------------------------ | --------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `inquest_list_tabs`            | List authorized inspectable tabs (`localhost` + allowlisted origins)              | Read-only                                              |
+| `inquest_get_page_state`       | Read cached verdict, dossier, Design Spec, Review Notes, Probe, theme, AI status  | Read-only                                              |
+| `inquest_run`                  | Run deterministic layout, visual, contrast, design-drift, and slop audit          | Overlay if `showOverlay: true`                         |
+| `inquest_get_dossier`          | Extract `PageDossier` palette, `:root` tokens, typography, and regions            | Read-only                                              |
+| `inquest_probe_element`        | Inspect live pinned Probe element (omit `selector`) or a CSS selector             | Highlight if `highlight: true`                         |
+| `inquest_capture_viewport`     | Capture JPEG screenshot of the active authorized tab                              | Read-only (hides overlay by default)                   |
+| `inquest_focus_target`         | Scroll to and highlight one `findingId` or `selector`                             | Scrolls & highlights target                            |
+| `inquest_clear_overlay`        | Clear overlays, highlights, Probe, and theme preview (`clearNotes` default false) | Clears injected UI                                     |
+| `inquest_preview_theme`        | Preview a preset or partial WCAG-guarded theme patch and return `:root` CSS       | Injects preview stylesheet                             |
+| `inquest_restore_theme`        | Remove active temporary theme preview stylesheet and attributes                   | Restores original theme                                |
+| `inquest_get_design_spec`      | Read the bound `DesignSpec` contract for the target tab origin                    | Read-only                                              |
+| `inquest_set_design_spec`      | Bind JSON `spec`, parse `rawText`, `lockCurrentPage`, or `clear` origin contract  | Updates per-origin stored contract                     |
+| `inquest_get_review_notes`     | List pinned Review Notes on the route (`open`, `resolved`, or `all`)              | Read-only                                              |
+| `inquest_resolve_review_notes` | Resolve or reopen Review Notes by ID with an optional resolution note             | Updates route note status                              |
+| `inquest_run_seo`              | Run deterministic SEO audit with optional network probes, diff, and GSC data      | Read-only (same-origin probes; optional GSC API fetch) |
+| `inquest_get_seo_report`       | Read cached SEO report and optional AI advice without re-running probes           | Read-only                                              |
+| `inquest_get_gsc_insights`     | Read-only Search Console insights, URL Inspection, sitemaps, and diagnostics      | Read-only (direct Google API fetch)                    |
+| `inquest_run_geo`              | Run deterministic GEO audit with optional network probes and diff baseline        | Read-only (anonymous same-origin)                      |
+| `inquest_get_geo_report`       | Read cached GEO report and optional AI advice without re-running probes           | Read-only                                              |
 
 ## Workflow Routing
 
