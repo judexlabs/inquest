@@ -38,6 +38,8 @@ describe('INQUEST_SITE_DATA', () => {
   });
 
   it('wires public extension metadata counts and Chrome Web Store status from inquest-extension.json', () => {
+    expect(extensionSnapshot.schemaVersion).toBe(2);
+    expect(Object.hasOwn(extensionSnapshot, 'seoGeoChecks')).toBe(false);
     expect(INQUEST_SITE_DATA.rules).toHaveLength(22);
     expect(INQUEST_SITE_DATA.ruleGroups).toEqual(extensionSnapshot.ruleGroups);
     expect(INQUEST_SITE_DATA.seoChecks).toHaveLength(15);

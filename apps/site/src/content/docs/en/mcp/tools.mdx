@@ -58,7 +58,7 @@ Read cached Inquest state for a tab without re-running rules.
   - `tabId` (`number`, optional)
   - `includeAiCritique` (`boolean`, default `true`) — Include any Stage 3 AI critique already generated in the extension.
   - `format` (`'json' | 'markdown' | 'both'`, default `'both'`)
-- **Return shape:** `{ state: PageJudgeState, resolvedTab: McpResolvedTab }`, covering `overlayActive`, Probe pinned status, cached `verdict` summary (`vetoCount`, `warnCount`, `total`), dossier readiness, design spec summary, review notes summary, active theme preview state, AI critique status, and optional `aiCritique`.
+- **Return shape:** `{ state: PageJudgeState, resolvedTab: McpResolvedTab }`, covering `overlayActive`, Probe pinned status, cached `verdict` summary (`vetoCount`, `warnCount`, `total`), dossier readiness, design spec summary, review notes summary, `seoSummary`, `geoSummary`, active theme preview state, AI critique status, and optional `aiCritique`.
 - **Page impact:** Read-only.
 - **Usage guidance:** Fast check to see if the user already has a pinned Probe, bound `DesignSpec`, open Review Notes, an active theme preview, or a recent verdict before running a fresh audit.
 

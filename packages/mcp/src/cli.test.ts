@@ -331,7 +331,7 @@ describe('inquest-mcp CLI bundle', () => {
     expect(bootstrapStat.isFile()).toBe(true);
   });
 
-  it('auto-creates 0600 bridge config on clean HOME, serves 16 tools, never prints token, and returns EXTENSION_NOT_CONNECTED', async () => {
+  it('auto-creates 0600 bridge config on clean HOME, serves 18 tools, never prints token, and returns EXTENSION_NOT_CONNECTED', async () => {
     expect(cleanSession.exitCode).toBe(0);
     expect(cleanSession.stdoutLines.length).toBeGreaterThanOrEqual(3);
 

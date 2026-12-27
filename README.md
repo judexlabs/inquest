@@ -34,20 +34,20 @@ Coding Agent <--stdio JSON-RPC 2.0--> @judexlabs/inquest-mcp (127.0.0.1 Protocol
 - **22 Deterministic Live-DOM Rules:** Zero-token checks mapped to W3C, WCAG, WAI-ARIA, and MDN standards across 5 groups — `hard-defects`, `visual-order`, `interaction-craft`, `slop`, and `design-drift` (with exact on-page highlights and baseline diffs).
 - **Element Probe & Anchored Review Notes (`Alt+Shift+P`):** Inspect box geometry, spacing guides, typography, colors, detected frameworks, and dev component source hints; pin actionable Review Notes right on the page for your agent to resolve.
 - **DESIGN.md Drift Guard & WCAG Theme Sandbox:** Extract, bind, and lock `DESIGN.md` design tokens to catch drift; preview WCAG-guarded palette themes live on the page with before/after comparison and instant restore.
-- **On-Demand SEO & GEO Audit (17 Checks):** Score technical SEO and AI-search readiness across 5 dimensions — including anonymous same-origin raw HTML parity, crawler access, `/robots.txt`, sitemap, `/llms.txt`, JSON-LD validation, and baseline diffs.
+- **Independent SEO & GEO Audits (15 + 15 Checks):** Score technical SEO across 4 dimensions and AI-search readiness (GEO) across 5 dimensions independently — including anonymous same-origin raw HTML parity, crawler access, `/robots.txt`, sitemap, `/llms.txt`, optional Markdown negotiation, JSON-LD validation, and baseline diffs.
 - **Optional BYOK AI Channels:** Bring your own OpenAI-compatible API endpoint/key for visual UI critique or text-only SEO/GEO advice directly from the Side Panel. Requests go strictly from your browser to the endpoint you configure.
-- **16-Tool Local MCP Bridge:** Let Antigravity, Claude Code, Codex, DeepSeek Harness, Cursor, Windsurf, OpenCode, or Gemini CLI run audits, inspect pinned probes, read/resolve notes, and verify UI fixes automatically.
+- **18-Tool Local MCP Bridge:** Let Antigravity, Claude Code, Codex, DeepSeek Harness, Cursor, Windsurf, OpenCode, or Gemini CLI run audits, inspect pinned probes, read/resolve notes, and verify UI fixes automatically.
 
 ## Open Source vs. Commercial Extension
 
 We believe in being direct about what is open, what is closed, and how Inquest is funded:
 
-| Layer                               | License / Distribution         | Price            | Details                                                                                                                                                                                                         |
-| :---------------------------------- | :----------------------------- | :--------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`@judexlabs/inquest-mcp`**        | **MIT** (this repo + npm)      | Free             | Local `127.0.0.1` stdio MCP relay server (Protocol v3 standard MCP JSON-RPC 2.0, requires Chrome extension `0.5.0+`) and DeepSeek Harness (`dsh`) bundle                                                        |
-| **`plugins/inquest`**               | **MIT** (this repo)            | Free             | Canonical `inquest` agent skill, concise `AGENTS.md` rule, and native harness manifests                                                                                                                         |
-| **Inquest Free** (Chrome Extension) | Proprietary (Chrome Web Store) | **$0 forever**   | 18 DOM rules (incl. `visual-order` & `slop`), Element Probe, Page Dossier, Theme Sandbox, and 10 core MCP tools — **no account required**                                                                       |
-| **Inquest Pro** (Chrome Extension)  | Proprietary (Chrome Web Store) | **$19 one-time** | Unlocks `DESIGN.md` drift checks (4 rules), Review Notes, 17-check SEO/GEO audits, BYOK AI channels, and all 16 MCP tools — **7-day card-free trial** and lifetime local access (account-bound across browsers) |
+| Layer                               | License / Distribution         | Price            | Details                                                                                                                                                                                                                                |
+| :---------------------------------- | :----------------------------- | :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`@judexlabs/inquest-mcp`**        | **MIT** (this repo + npm)      | Free             | Local `127.0.0.1` stdio MCP relay server (Protocol v3 standard MCP JSON-RPC 2.0, requires Chrome extension `0.5.0+`) and DeepSeek Harness (`dsh`) bundle                                                                               |
+| **`plugins/inquest`**               | **MIT** (this repo)            | Free             | Canonical `inquest` agent skill, concise `AGENTS.md` rule, and native harness manifests                                                                                                                                                |
+| **Inquest Free** (Chrome Extension) | Proprietary (Chrome Web Store) | **$0 forever**   | 18 DOM rules (incl. `visual-order` & `slop`), Element Probe, Page Dossier, Theme Sandbox, and 10 core MCP tools — **no account required**                                                                                              |
+| **Inquest Pro** (Chrome Extension)  | Proprietary (Chrome Web Store) | **$19 one-time** | Unlocks `DESIGN.md` drift checks (4 rules), Review Notes, independent 15-check SEO + 15-check GEO audits, BYOK AI channels, and all 18 MCP tools — **7-day card-free trial** and lifetime local access (account-bound across browsers) |
 
 Core local capabilities have **no artificial usage caps and no pseudo-subscription rent**.
 
@@ -107,16 +107,16 @@ Or install natively:
 
 See [`INSTALL.md`](./INSTALL.md) for zero-copy pairing, `--reset-pairing`, troubleshooting, and contributor setup.
 
-## All 16 MCP Tools
+## All 18 MCP Tools
 
 ### Tabs, State & Deterministic Audit (4)
 
-| Tool                     | Tier       | Purpose                                                                                                                          |
-| :----------------------- | :--------- | :------------------------------------------------------------------------------------------------------------------------------- |
-| `inquest_list_tabs`      | Free       | List authorized inspectable browser tabs (`localhost` and allowlisted origins).                                                  |
-| `inquest_get_page_state` | Free       | Read cached probe, verdict, dossier, design spec, review notes, theme preview, and optional AI critique state.                   |
-| `inquest_run`            | Free / Pro | Run deterministic layout, overflow, contrast, slop, and (`design-drift` Pro) checks with optional baseline diff & `PageDossier`. |
-| `inquest_get_dossier`    | Free       | Retrieve or extract the structured `PageDossier` (palette, `:root` tokens, typography, regions, interaction patterns).           |
+| Tool                     | Tier       | Purpose                                                                                                                           |
+| :----------------------- | :--------- | :-------------------------------------------------------------------------------------------------------------------------------- |
+| `inquest_list_tabs`      | Free       | List authorized inspectable browser tabs (`localhost` and allowlisted origins).                                                   |
+| `inquest_get_page_state` | Free       | Read cached probe, verdict, dossier, design spec, review notes, SEO/GEO summaries, theme preview, and optional AI critique state. |
+| `inquest_run`            | Free / Pro | Run deterministic layout, overflow, contrast, slop, and (`design-drift` Pro) checks with optional baseline diff & `PageDossier`.  |
+| `inquest_get_dossier`    | Free       | Retrieve or extract the structured `PageDossier` (palette, `:root` tokens, typography, regions, interaction patterns).            |
 
 ### Element Inspection & Visuals (4)
 
@@ -143,12 +143,14 @@ See [`INSTALL.md`](./INSTALL.md) for zero-copy pairing, `--reset-pairing`, troub
 | `inquest_get_review_notes`     | Pro  | List pinned Review Notes on the target tab route filtered by `open`, `resolved`, or `all`.           |
 | `inquest_resolve_review_notes` | Pro  | Mark one or more Review Notes as resolved or reopened with an optional resolution note.              |
 
-### SEO & GEO Auditing (2)
+### SEO & GEO Auditing (4)
 
-| Tool                         | Tier | Purpose                                                                                                          |
-| :--------------------------- | :--- | :--------------------------------------------------------------------------------------------------------------- |
-| `inquest_run_seo_geo`        | Pro  | Run deterministic SEO/GEO checks with optional anonymous same-origin probes, `auto`/`dev`/`prod` mode, and diff. |
-| `inquest_get_seo_geo_report` | Pro  | Retrieve the cached SEO/GEO report (and optional AI optimization advice) without re-running network probes.      |
+| Tool                     | Tier | Purpose                                                                                                              |
+| :----------------------- | :--- | :------------------------------------------------------------------------------------------------------------------- |
+| `inquest_run_seo`        | Pro  | Run deterministic 15-check SEO audit with optional anonymous same-origin probes, `auto`/`dev`/`prod` mode, and diff. |
+| `inquest_get_seo_report` | Pro  | Retrieve the cached SEO audit report (and optional AI optimization advice) without re-running network probes.        |
+| `inquest_run_geo`        | Pro  | Run deterministic 15-check GEO audit with optional anonymous same-origin probes, `auto`/`dev`/`prod` mode, and diff. |
+| `inquest_get_geo_report` | Pro  | Retrieve the cached GEO audit report (and optional AI optimization advice) without re-running network probes.        |
 
 ## Community, Issues & Support
 

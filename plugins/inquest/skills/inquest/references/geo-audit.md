@@ -7,7 +7,7 @@ Use this workflow to audit generative-engine visibility—AI crawler access, con
 - Call `inquest_run_geo` on the target tab:
   - `environmentMode`: `'auto'` (default), `'dev'`, or `'prod'`. Under `'auto'`, `localhost` / loopback origins resolve to `'dev'` so production-only gaps (missing `llms.txt`, Markdown discovery endpoints, or production crawler rules) do not flood local iteration with false failures.
   - `pageType`: `'auto'` (default), `'article'`, `'landing'`, or `'product'`.
-  - `includeNetworkProbes`: defaults to `true`. Set `false` to skip same-origin anonymous fetches (raw HTML SSR check, `/robots.txt`, `/llms.txt`, `/llms-full.txt`).
+  - `includeNetworkProbes`: defaults to `true`. Set `false` to skip same-origin anonymous fetches (raw HTML SSR check, `/robots.txt`, `/llms.txt`, `/llms-full.txt`, and optional Markdown negotiation (`Accept: text/markdown` or same-origin alternate link)).
   - `resetBaseline`: defaults to `false`. Set `true` to discard the current environment slot's baseline and start fresh.
   - `includeSourceHints`: optional; omitted defaults to attaching component/file hints on local dev origins.
   - `format`: `'both'` (default), `'markdown'`, or `'json'`.

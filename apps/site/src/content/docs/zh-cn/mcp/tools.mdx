@@ -58,7 +58,7 @@ description: "@judexlabs/inquest-mcp 暴露的全部 18 个 inquest_* MCP 工具
   - `tabId`（`number`，可选）
   - `includeAiCritique`（`boolean`，默认 `true`）— 是否包含扩展中已生成的 Stage 3 AI 评审结果。
   - `format`（`'json' | 'markdown' | 'both'`，默认 `'both'`）
-- **返回结构：** `{ state: PageJudgeState, resolvedTab: McpResolvedTab }`，涵盖 `overlayActive`、Probe 固定状态、已缓存的 `verdict` 摘要（`vetoCount`、`warnCount`、`total`）、dossier 就绪状态、design spec 摘要、review notes 摘要、生效中的主题预览状态、AI 评审状态以及可选的 `aiCritique`。
+- **返回结构：** `{ state: PageJudgeState, resolvedTab: McpResolvedTab }`，涵盖 `overlayActive`、Probe 固定状态、已缓存的 `verdict` 摘要（`vetoCount`、`warnCount`、`total`）、dossier 就绪状态、design spec 摘要、review notes 摘要、`seoSummary`、`geoSummary`、生效中的主题预览状态、AI 评审状态以及可选的 `aiCritique`。
 - **页面影响：** 只读。
 - **使用建议：** 在发起新一轮完整审计前，用于快速确认用户是否已固定 Probe、绑定 `DesignSpec`、存在未解决的 Review Notes、正在预览主题或已有近期判定缓存。
 
