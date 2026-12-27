@@ -624,8 +624,8 @@ describe('flagship public hub files and leak guards', () => {
     const readme = fs.readFileSync(path.join(REPO_ROOT, 'README.md'), 'utf8');
 
     for (const snippet of [
-      'https://raw.githubusercontent.com/judexlabs/.github/release/brand/judex-mark-dark.svg',
-      'https://raw.githubusercontent.com/judexlabs/.github/release/brand/judex-mark-light.svg',
+      'https://raw.githubusercontent.com/judexlabs/inquest/release/.github/assets/hero-dark.svg',
+      'https://raw.githubusercontent.com/judexlabs/inquest/release/.github/assets/hero-light.svg',
       'https://chromewebstore.google.com/detail/inquest/copoohfadmcdadhdghbckfnhaocpniid',
       '0.4.0',
       '$19',

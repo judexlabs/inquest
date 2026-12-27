@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" fill="none" role="img" aria-label="Inquest — Deterministic live-DOM UI, contrast, design-drift, and SEO/GEO judge">
+  <title>Inquest</title>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      .motion-only {
+        display: none;
+      }
+    }
+  </style>
+  <defs>
+    <clipPath id="inquest-light-bar-clip">
+      <rect x="36" y="44" width="1128" height="4"/>
+    </clipPath>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1199" height="259" rx="16" fill="#FAF9F6" stroke="#E3E2DD" stroke-width="1"/>
+
+  <text x="40" y="29" fill="#696E7B" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1.4">JUDEX LABS &#183; 03 IN THE BROWSER</text>
+  <text x="1160" y="29" fill="#696E7B" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500" letter-spacing="1.2" text-anchor="end">OPEN CORE &#183; MIT + CHROME</text>
+  <line x1="36" y1="46" x2="1164" y2="46" stroke="#E3E2DD" stroke-width="1"/>
+
+  <g class="motion-only" clip-path="url(#inquest-light-bar-clip)">
+    <rect x="-120" y="45" width="120" height="2" rx="1" fill="#D93829" opacity="0">
+      <animate attributeName="x" values="-120;1164" dur="7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.2 1"/>
+      <animate attributeName="opacity" values="0;0.8;0.8;0" keyTimes="0;0.1;0.9;1" dur="7s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <g>
+    <rect x="40" y="74" width="60" height="60" rx="12" fill="#F3F1EC" stroke="#E3E2DD" stroke-width="1"/>
+    <g transform="translate(48, 82) scale(0.44)">
+      <path d="M 50 10 A 40 40 0 1 1 10 50 H 30 A 20 20 0 0 0 50 70 Z" fill="#14151A"/>
+      <path d="M 10.62 43 A 40 40 0 0 1 43 10.62 V 43 Z" fill="#D93829"/>
+    </g>
+    <text x="118" y="118" fill="#14151A" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="-1.2">Inquest</text>
+    <text x="40" y="164" fill="#4F5360" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.5" font-weight="400">Deterministic live-DOM UI, contrast,</text>
+    <text x="40" y="188" fill="#4F5360" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.5" font-weight="400">design-drift &amp; SEO/GEO judge.</text>
+    <text x="40" y="224" fill="#696E7B" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" letter-spacing="0.4">22 DOM RULES &#183; 16 MCP TOOLS &#183; 127.0.0.1</text>
+  </g>
+
+  <g>
+    <rect x="596" y="66" width="564" height="172" rx="12" fill="#F3F1EC" stroke="#E3E2DD" stroke-width="1"/>
+    <circle cx="614" cy="81" r="3" fill="#CFCBC2"/>
+    <circle cx="626" cy="81" r="3" fill="#CFCBC2"/>
+    <circle cx="638" cy="81" r="3" fill="#CFCBC2"/>
+    <rect x="654" y="72" width="166" height="18" rx="4" fill="#FAF9F6" stroke="#E3E2DD" stroke-width="1"/>
+    <text x="664" y="85" fill="#4F5360" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="500">localhost:3000</text>
+    <text x="1142" y="85" fill="#696E7B" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="500" text-anchor="end">LIVE DOM &#183; 127.0.0.1</text>
+    <line x1="596" y1="96" x2="1160" y2="96" stroke="#E3E2DD" stroke-width="1"/>
+
+    <rect x="612" y="108" width="264" height="118" rx="8" fill="#FAF9F6" stroke="#E3E2DD" stroke-width="1"/>
+    <rect x="628" y="124" width="90" height="8" rx="3" fill="#14151A" fill-opacity="0.16"/>
+    <rect x="628" y="139" width="208" height="5" rx="2.5" fill="#14151A" fill-opacity="0.09"/>
+    <rect x="628" y="150" width="160" height="5" rx="2.5" fill="#14151A" fill-opacity="0.09"/>
+
+    <text x="626" y="168" fill="#D93829" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="700">button.cta</text>
+    <rect x="624" y="173" width="96" height="36" rx="7" fill="#D93829" fill-opacity="0.06" stroke="#D93829" stroke-width="1.25" stroke-dasharray="4 3"/>
+    <rect x="628" y="177" width="88" height="28" rx="5" fill="#E6E4DD" stroke="#CFCBC2" stroke-width="1"/>
+    <text x="672" y="195" fill="#4F5360" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Deploy</text>
+
+    <line x1="720" y1="191" x2="748" y2="191" stroke="#D93829" stroke-width="1.2"/>
+    <line x1="720" y1="186" x2="720" y2="196" stroke="#D93829" stroke-width="1.2"/>
+    <line x1="748" y1="186" x2="748" y2="196" stroke="#D93829" stroke-width="1.2"/>
+    <text x="734" y="182" fill="#D93829" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" font-weight="600" text-anchor="middle">16px</text>
+
+    <rect x="748" y="177" width="82" height="28" rx="5" fill="#FAF9F6" stroke="#CFCBC2" stroke-width="1"/>
+    <text x="789" y="195" fill="#696E7B" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Cancel</text>
+
+    <rect x="892" y="108" width="254" height="118" rx="8" fill="#FAF9F6" stroke="#E3E2DD" stroke-width="1"/>
+    <text x="906" y="126" fill="#696E7B" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="1">PROBE &#183; VERDICT</text>
+    <line x1="892" y1="135" x2="1146" y2="135" stroke="#E3E2DD" stroke-width="1"/>
+
+    <rect x="900" y="141" width="238" height="24" rx="5" fill="#D93829" fill-opacity="0.08"/>
+    <rect x="900" y="145" width="2.5" height="16" rx="1.25" fill="#D93829"/>
+    <text x="910" y="157" fill="#14151A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="500">contrast</text>
+    <text x="1130" y="157" fill="#D93829" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="end">2.9:1 FAIL</text>
+
+    <line x1="906" y1="171" x2="1132" y2="171" stroke="#E3E2DD" stroke-width="1"/>
+    <text x="910" y="186" fill="#4F5360" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="500">overflow</text>
+    <text x="1130" y="186" fill="#14151A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="end">0 px</text>
+
+    <line x1="906" y1="196" x2="1132" y2="196" stroke="#E3E2DD" stroke-width="1"/>
+    <text x="910" y="212" fill="#4F5360" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="500">design-drift</text>
+    <text x="1130" y="212" fill="#14151A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="end">OK</text>
+  </g>
+</svg>
