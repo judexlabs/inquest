@@ -1,6 +1,6 @@
-import { SITE_CONFIG } from '@/config/site';
-import { RULE_ITEMS } from '@/data/rules';
-import type { Locale } from '@/i18n/locales';
+import { SITE_CONFIG } from '../../config/site.ts';
+import { RULE_ITEMS } from '../../data/rules.ts';
+import type { Locale } from '../locales.ts';
 
 const ruleCount = RULE_ITEMS.length;
 

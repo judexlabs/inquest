@@ -2,15 +2,15 @@
 
 ## Visibility & License
 
-`judexlabs/inquest` is a **PUBLIC** repository with `MIT`-licensed code, tooling, and site source (`LICENSE`), `CC BY 4.0` documentation prose under `apps/site/src/content/docs/**` (`LICENSE-DOCS`), and reserved trademarks, brand assets, and bundled `SIL OFL-1.1` fonts (`NOTICE`). It serves as Inquest's official flagship hub, open transparent MCP relay implementation, multi-harness agent plugin, and product documentation site. All source files, comments, test fixtures, commit messages, and pull requests are publicly visible.
+`judexlabs/inquest` is a **PUBLIC** repository with `MIT`-licensed code, tooling, and site source (`LICENSE`), `CC BY 4.0` documentation prose under `apps/site/docs/**` and `apps/site/zh-cn/docs/**` (`LICENSE-DOCS`), and reserved trademarks, brand assets, and bundled `SIL OFL-1.1` fonts (`NOTICE`). It serves as Inquest's official flagship hub, open transparent MCP relay implementation, multi-harness agent plugin, and product documentation site. All source files, comments, test fixtures, commit messages, and pull requests are publicly visible.
 
 ## Repository Scope
 
 - `packages/mcp` (`@judexlabs/inquest-mcp`) — domain-agnostic local `stdio` MCP relay server (Protocol v3 standard MCP JSON-RPC 2.0, requiring Chrome extension `0.5.0+`), loopback WebSocket hub (`127.0.0.1:17395`), CLI (`inquest-mcp`), and DeepSeek Harness (`dsh`) bundle.
 - `plugins/inquest` — user-facing agent skill, multi-harness manifests, and plugin rules.
   - Note: `plugins/inquest/rules/AGENTS.md` is the **end-user plugin rule** distributed with the plugin, not this repository's contributor guide.
-- `apps/site` (`@judexlabs/inquest-site`) — private (unpublished npm workspace) bilingual product and docs site deployed to `inquest.judexlabs.com` (Cloudflare Worker `judexlabs-inquest`).
-  - Dual licensing: bilingual documentation prose under `apps/site/src/content/docs/**` is licensed under **CC BY 4.0** (see `LICENSE-DOCS`); code, tooling, and site source remain **MIT** (see `LICENSE`). Trademarks, brand assets, and bundled `SIL OFL-1.1` self-hosted fonts are documented in `NOTICE`.
+- `apps/site` (`@judexlabs/inquest-site`) — private (unpublished npm workspace) bilingual product and docs site deployed to `inquest.judexlabs.com` (VitePress 2.0 static assets on pure Cloudflare Workers Static Assets, Worker `judexlabs-inquest`, with `apps/site/public/_redirects` preserved for legacy `seo-geo` 301 redirects).
+  - Dual licensing: bilingual documentation prose under `apps/site/docs/**` and `apps/site/zh-cn/docs/**` is licensed under **CC BY 4.0** (see `LICENSE-DOCS`); code, tooling, and site source remain **MIT** (see `LICENSE`). Trademarks, brand assets, and bundled `SIL OFL-1.1` self-hosted fonts are documented in `NOTICE`.
 
 ## Public Hygiene & Security Boundaries
 
@@ -38,13 +38,14 @@ pnpm test
 ### Site Development & Deployment (`apps/site`)
 
 ```bash
-pnpm site:dev      # Start local dev server (vp -C apps/site dev)
-pnpm site:build    # Build site, static endpoints (llms/sitemap), and Pagefind index
-pnpm site:check    # Lint, format, and typecheck apps/site (vp -C apps/site check --deny-warnings)
+pnpm site:dev      # Start local VitePress dev server (pnpm --filter @judexlabs/inquest-site dev)
+pnpm site:build    # Build VitePress static site and static endpoints (llms/sitemap/robots)
+pnpm site:check    # Lint, format, and typecheck apps/site (vp check --deny-warnings && vue-tsc --noEmit)
 pnpm site:test     # Run site unit and built-artifact contract tests (run pnpm site:build first)
 pnpm site:preview  # Preview built Worker locally with Wrangler
 ```
 
+- `apps/site` runs VitePress 2.0 as pure static assets (`dist/`) on Cloudflare Workers Static Assets (`wrangler.jsonc`, `html_handling: "drop-trailing-slash"`, `not_found_handling: "404-page"`, `apps/site/public/_redirects` preserved) with a standalone bundler `apps/site/tsconfig.json`.
 - **Cloudflare Workers Git Build settings:**
   - Root directory: `/`
   - Build command: `pnpm site:build`
