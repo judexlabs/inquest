@@ -7,7 +7,6 @@ const sharedIgnorePatterns = [
   '.vitepress/cache/**',
   '.vitepress/dist/**',
   '.wrangler/**',
-  '.tanstack/**',
   'docs/**/*.md',
   'zh-cn/**/*.md',
   'index.md',

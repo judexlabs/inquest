@@ -56,7 +56,7 @@ Native installs for Antigravity, Claude Code, Codex, DeepSeek Harness (`dsh`), C
 
 ## License
 
-Code in this repository is licensed under **MIT** ([LICENSE](./LICENSE)). Documentation prose under `apps/site/src/content/docs/**` is **CC BY 4.0** ([LICENSE-DOCS](./LICENSE-DOCS)). Trademarks and the `06B` mark are reserved ([NOTICE](./NOTICE)).
+Code in this repository is licensed under **MIT** ([LICENSE](./LICENSE)). Documentation prose under `apps/site/docs/**` and `apps/site/zh-cn/docs/**` is **CC BY 4.0** ([LICENSE-DOCS](./LICENSE-DOCS)). Trademarks and the `06B` mark are reserved ([NOTICE](./NOTICE)).
 
 ---
 

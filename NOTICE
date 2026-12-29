@@ -15,8 +15,8 @@ are reserved. They are excluded from the MIT License and may not be used to
 endorse, impersonate, or redistribute derivative products without written
 permission from Judex Labs, other than for truthful nominative reference.
 
-Documentation prose (`apps/site/src/content/docs/**`):
-Bilingual documentation prose under `apps/site/src/content/docs/**` is licensed
+Documentation prose (`apps/site/docs/**` and `apps/site/zh-cn/docs/**`):
+Bilingual documentation prose under `apps/site/docs/**` and `apps/site/zh-cn/docs/**` is licensed
 under the Creative Commons Attribution 4.0 International Public License
 (`CC BY 4.0`, see LICENSE-DOCS). Code snippets and site tooling remain under
 the MIT License (`LICENSE`).
