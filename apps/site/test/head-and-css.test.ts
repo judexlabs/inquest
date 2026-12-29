@@ -477,6 +477,7 @@ describe('custom.css utilities-only Tailwind v4 and neutral OKLCH theme', () => 
     );
     expect(css).toContain('overflow-x: clip');
     expect(css).toContain('prefers-reduced-motion');
+    expect(css).not.toMatch(/\.iq-widget\b/);
     expect(css).not.toMatch(/transition\s*:\s*all\b/i);
     expect(css).not.toMatch(/\btransition-all\b/);
   });

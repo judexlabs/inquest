@@ -2,6 +2,7 @@
 import DefaultTheme from 'vitepress/theme';
 import EcosystemSwitcher from './components/EcosystemSwitcher.vue';
 import JudexMark from './components/JudexMark.vue';
+import HomeSections from './components/home/HomeSections.vue';
 
 const { Layout } = DefaultTheme;
 </script>
@@ -15,6 +16,9 @@ const { Layout } = DefaultTheme;
     </template>
     <template #nav-bar-content-before>
       <EcosystemSwitcher current-product-id="inquest" />
+    </template>
+    <template #home-features-after>
+      <HomeSections />
     </template>
   </Layout>
 </template>

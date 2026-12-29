@@ -17,7 +17,7 @@ const dict = computed(() => getInquestDictionary(resolvedLocale.value).install);
 </script>
 
 <template>
-  <div class="iq-widget my-6 flex flex-col gap-5">
+  <div data-testid="pricing-tiers" class="mt-2 flex flex-col gap-5">
     <p class="max-w-2xl text-sm leading-relaxed text-muted-foreground">
       {{ dict.trajectoryLead }}
     </p>

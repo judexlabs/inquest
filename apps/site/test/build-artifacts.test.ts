@@ -324,11 +324,22 @@ describe('built VitePress artifacts, SEO head, sitemap, and headers', () => {
       ['index.html', enHome],
       ['zh-cn/index.html', zhHome],
     ] as const) {
-      const vpDocMatch = /class="[^"]*\bvp-doc\b[^"]*"/.exec(html);
-      const vpDocStart = vpDocMatch?.index ?? -1;
-      const heroAndFeatures = html.slice(html.indexOf('VPHomeHero'), vpDocStart);
-      expect(vpDocStart, `${label} missing vp-doc region`).toBeGreaterThan(0);
+      const homeSectionsIdx = html.indexOf('data-testid="home-sections"');
+      const heroAndFeatures = html.slice(html.indexOf('VPHomeHero'), homeSectionsIdx);
+      expect(homeSectionsIdx, `${label} missing home-sections region`).toBeGreaterThan(0);
       expect(heroAndFeatures.length, `${label} missing hero/features region`).toBeGreaterThan(0);
+      expect(html, `${label} should render outside .vp-doc`).not.toMatch(
+        /\bclass="[^"]*\bvp-doc\b[^"]*"/,
+      );
+
+      for (const testId of [
+        'showcase-instrument',
+        'harness-installer',
+        'chrome-store-card',
+        'pricing-tiers',
+      ] as const) {
+        expect(html, `${label} missing ${testId}`).toContain(`data-testid="${testId}"`);
+      }
 
       for (const bdiMatch of heroAndFeatures.matchAll(/<bdi\b[^>]*>([\s\S]*?)<\/bdi>/g)) {
         const inner = bdiMatch[1] ?? '';
@@ -348,11 +359,11 @@ describe('built VitePress artifacts, SEO head, sitemap, and headers', () => {
         );
       }
 
-      const vpDoc = html.slice(vpDocStart);
-      expect(vpDoc, `${label} -amp- heading id`).not.toMatch(
+      const homeSections = html.slice(homeSectionsIdx);
+      expect(homeSections, `${label} -amp- heading id`).not.toMatch(
         /<h[1-6]\b[^>]*\bid="[^"]*-amp-[^"]*"/i,
       );
-      expect(vpDoc, `${label} double-escaped aria-label`).not.toMatch(
+      expect(homeSections, `${label} double-escaped aria-label`).not.toMatch(
         /\baria-label="[^"]*&amp;amp;[^"]*"/i,
       );
     }
@@ -363,6 +374,37 @@ describe('built VitePress artifacts, SEO head, sitemap, and headers', () => {
     expect(enHome).toContain('id="install"');
     expect(enHome).not.toContain('design/missing-alt-text');
     expect(enHome).not.toContain('aria-label="Inquest rule groups"');
+  });
+
+  it('keeps Tailwind v4 @layer utilities clean of unlayered .iq-widget resets and trailing .vp-doc overrides', () => {
+    const cssFiles = walkFiles(path.join(DIST_DIR, 'assets')).filter(
+      (file) => path.basename(file).startsWith('style.') && file.endsWith('.css'),
+    );
+    expect(cssFiles.length).toBeGreaterThan(0);
+
+    for (const cssFile of cssFiles) {
+      const css = fs.readFileSync(cssFile, 'utf8');
+      const rel = path.relative(SITE_ROOT, cssFile);
+      const baseLayerIdx = css.indexOf('@layer __vitepress_base{');
+      const utilitiesLayerIdx = css.indexOf('@layer utilities{');
+
+      expect(css, `${rel} should not emit unlayered .iq-widget rules`).not.toMatch(/\.iq-widget\b/);
+      expect(baseLayerIdx, `${rel} missing @layer __vitepress_base`).toBeGreaterThanOrEqual(0);
+      expect(utilitiesLayerIdx, `${rel} missing @layer utilities`).toBeGreaterThan(baseLayerIdx);
+
+      const afterUtilities = css.slice(utilitiesLayerIdx);
+      const trailingVpDocSelectors = [...afterUtilities.matchAll(/\.vp-doc[^{]*/g)].map((match) =>
+        match[0].trim(),
+      );
+      expect(
+        trailingVpDocSelectors.filter((selector) => selector !== '.vp-doc :not(pre)>code'),
+        `${rel} unexpected .vp-doc rules after @layer utilities`,
+      ).toEqual([]);
+      expect(afterUtilities, `${rel} missing .bg-primary utility`).toContain('.bg-primary{');
+      expect(afterUtilities, `${rel} missing .text-primary-foreground utility`).toContain(
+        '.text-primary-foreground{',
+      );
+    }
   });
 
   it('sets active sidebar aria-current="page" and exact prev/next pager links on all 6 directory-index pages', () => {
@@ -496,10 +538,17 @@ describe('dual licensing, link scoping, hygiene, and internal link integrity', (
     const forbiddenTokens = [...LOCAL_HYGIENE_NEEDLES, ...sharedTokens];
 
     const sourceFiles = [
-      ...['.vitepress', 'src', 'public'].flatMap((dir) => walkFiles(path.join(SITE_ROOT, dir))),
-      ...['package.json', 'tsconfig.json', 'vite.config.ts', 'wrangler.jsonc'].map((name) =>
-        path.join(SITE_ROOT, name),
+      ...['.vitepress', 'src', 'public', 'docs', 'zh-cn'].flatMap((dir) =>
+        walkFiles(path.join(SITE_ROOT, dir)),
       ),
+      ...[
+        'index.md',
+        '404.md',
+        'package.json',
+        'tsconfig.json',
+        'vite.config.ts',
+        'wrangler.jsonc',
+      ].map((name) => path.join(SITE_ROOT, name)),
     ].filter((file) => {
       const normalized = file.replaceAll(path.sep, '/');
       if (normalized.includes('/.vitepress/cache/') || normalized.includes('/.vitepress/dist/')) {

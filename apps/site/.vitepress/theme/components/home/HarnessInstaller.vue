@@ -137,7 +137,7 @@ function getConfigLabel(tab: HarnessInstallTab): string | undefined {
 </script>
 
 <template>
-  <div class="iq-widget my-6 flex flex-col gap-5">
+  <div data-testid="harness-installer" class="flex flex-col gap-5">
     <div class="flex flex-col gap-3 rounded-xl border border-solid border-border bg-card p-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="min-w-0">

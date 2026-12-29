@@ -806,36 +806,6 @@ body {
   border: 0;
 }
 
-/* Scope resets inside custom homepage & showcase widgets so .vp-doc rules do not bleed in. */
-.iq-widget h3,
-.iq-widget h4,
-.iq-widget p,
-.iq-widget dl,
-.iq-widget dt,
-.iq-widget dd,
-.iq-widget pre {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.iq-widget button {
-  appearance: none;
-  font-family: inherit;
-}
-
-.iq-widget a {
-  text-decoration: none;
-}
-
-.iq-widget :not(pre) > code {
-  border: 0;
-  padding: 0;
-  background: transparent;
-  font-size: inherit;
-  color: inherit;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   @keyframes judex-optical-scan {
     0% {

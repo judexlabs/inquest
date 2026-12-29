@@ -68,7 +68,7 @@ function onTabKeyDown(event: KeyboardEvent, index: number): void {
 <template>
   <div
     data-testid="showcase-instrument"
-    class="iq-widget relative my-6 w-full min-w-0 overflow-hidden rounded-xl border border-solid border-border bg-card text-card-foreground"
+    class="relative w-full min-w-0 overflow-hidden rounded-xl border border-solid border-border bg-card text-card-foreground"
   >
     <div
       class="flex flex-wrap items-center justify-between gap-3 border-b border-solid border-border px-4 py-3"

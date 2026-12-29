@@ -32,7 +32,8 @@ const privacyHref = computed(() =>
 
 <template>
   <div
-    class="iq-widget my-6 flex flex-col overflow-hidden rounded-xl border border-solid border-border bg-card text-card-foreground"
+    data-testid="chrome-store-card"
+    class="flex flex-col overflow-hidden rounded-xl border border-solid border-border bg-card text-card-foreground"
   >
     <div class="flex flex-col gap-6 p-5 sm:p-6 md:flex-row md:items-center md:justify-between">
       <div>
