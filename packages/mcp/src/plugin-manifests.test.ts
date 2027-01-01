@@ -90,7 +90,7 @@ function parseFrontmatterBlock(content: string) {
 }
 
 describe('plugins/inquest canonical skill, rule, brand assets, and README', () => {
-  it('defines SKILL.md with valid frontmatter, <= 120 lines, 7 reference routes, and all 19 tools', () => {
+  it('defines SKILL.md with valid frontmatter, <= 120 lines, 7 reference routes, and all 21 tools', () => {
     const skillPath = path.join(SKILL_DIR, 'SKILL.md');
     const raw = fs.readFileSync(skillPath, 'utf8');
     const frontmatter = parseFrontmatterBlock(raw);
@@ -531,9 +531,12 @@ describe('@judexlabs/inquest-mcp package metadata, DSH patch, and README', () =>
     }>;
 
     expect(Array.isArray(bootstrapTools)).toBe(true);
-    expect(bootstrapTools).toHaveLength(19);
+    expect(bootstrapTools).toHaveLength(21);
 
     const bootstrapToolNames = bootstrapTools.map((tool) => tool.name);
+
+    expect(bootstrapToolNames).toContain('inquest_open_tab');
+    expect(bootstrapToolNames).toContain('inquest_close_tab');
 
     expect(bootstrapToolNames).toContain('inquest_run_seo');
     expect(bootstrapToolNames).toContain('inquest_get_seo_report');

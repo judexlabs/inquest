@@ -24,7 +24,7 @@ All **<UpstreamCount source="inquest-mcp" metric="errorCodes" />** protocol erro
 | `NO_AUTHORIZED_TAB` | No open tab is authorized for inspection | Open a `localhost` tab or allowlist the target origin in Inquest Popup, Side Panel, or Options `#mcp`. |
 | `AMBIGUOUS_TARGET_TAB` | Multiple authorized tabs exist and the active tab is not authorized | Pick a `tabId` from the returned candidate list (or `inquest_list_tabs`) and pass it explicitly. |
 | `TAB_NOT_FOUND` | Supplied `tabId` was closed or does not exist | Call `inquest_list_tabs` to obtain a valid `tabId`. |
-| `TAB_NOT_ACTIVE` | `inquest_capture_viewport` targeted a background tab | Ask the user to focus that tab in Chrome (Inquest never steals focus) and retry. |
+| `TAB_NOT_ACTIVE` | `inquest_capture_viewport` targeted a background tab (or a focused/minimized dedicated window) | Ask the user to focus that tab in Chrome, or enable Dedicated Background Window mode in Inquest Options `#mcp` (grant optional `<all_urls>` background capture permission and keep the window unminimized), then retry. |
 | `ELEMENT_NOT_FOUND` | Explicit `selector` matched no visible non-overlay element | Call `inquest_get_dossier` or `inquest_run` to verify live selectors, or confirm the page's route/modal state. |
 | `NO_PINNED_PROBE` | No element is pinned, or HMR detached the pinned node | Pass an explicit `selector` to `inquest_probe_element`, or ask the user to re-pin the element in Probe. |
 | `INJECTION_FAILED` | Content script could not attach to the tab | Reload the target tab in Google Chrome and retry. |

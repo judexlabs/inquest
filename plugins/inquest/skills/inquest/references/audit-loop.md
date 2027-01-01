@@ -4,8 +4,9 @@ Use this loop to audit live Chrome tabs, investigate defects, and verify UI fixe
 
 ## 1. Discover the Target Tab
 
-- Call `inquest_list_tabs` to inspect authorized `localhost` and allowlisted tabs.
-- If multiple tabs match, prefer the `active: true` tab or pass an explicit `tabId` on subsequent calls.
+- Call `inquest_list_tabs` to inspect authorized `localhost` and allowlisted tabs (`inquestManaged: true` identifies tabs owned by the `Inquest` Tab Group).
+- If no target tab is open, call `inquest_open_tab({ url })` to open or reuse an authorized background tab inside the `Inquest` Tab Group without stealing focus (user-opened tabs are never regrouped).
+- When `tabId` is omitted, Inquest checks the active authorized tab first, then the most recently used authorized tab in the `Inquest` Tab Group, then the single global authorized tab fallback.
 - Optional fast check: call `inquest_get_page_state({ includeAiCritique: true })` to read cached verdict counts, dossier readiness, Design Spec summary, Review Notes counts, theme preview state, and any Stage 3 AI critique already run in the Inquest extension.
 
 ## 2. Run Deterministic Inquest & Extract Dossier
@@ -31,3 +32,4 @@ Use this loop to audit live Chrome tabs, investigate defects, and verify UI fixe
 2. Re-run `inquest_run({ showOverlay: false, includeDiff: true })` so verification does not flash boxes or cancel an active Probe, and inspect `fixed`, `persisted`, and `regressed` counts in the diff.
 3. Confirm target findings are resolved and total `vetoCount`/`warnCount` did not regress.
 4. Call `inquest_clear_overlay` when finished (defaults to `clearNotes: false` so user Review Notes stay intact) unless the user wants annotations left on screen.
+5. If you opened temporary background tabs via `inquest_open_tab`, close them with `inquest_close_tab({ tabId })` or `inquest_close_tab({ allManaged: true })` (never closes user-opened tabs).

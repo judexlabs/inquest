@@ -474,7 +474,7 @@ describe('built VitePress artifacts, SEO head, sitemap, and headers', () => {
 });
 
 describe('llms.txt and llms-full.txt corpora', () => {
-  it('expands all Vue components and containers, covering all 22 rule IDs and 19 MCP tools with zero leaks', () => {
+  it('expands all Vue components and containers, covering all 22 rule IDs and 21 MCP tools with zero leaks', () => {
     const llmsIndex = readDistFile('llms.txt');
     const llmsFull = readDistFile('llms-full.txt');
     const combined = `${llmsIndex}\n${llmsFull}`;
@@ -507,7 +507,7 @@ describe('llms.txt and llms-full.txt corpora', () => {
       expect(llmsFull, `llms-full.txt missing rule ${rule.id}`).toContain(rule.id);
     }
 
-    expect(INQUEST_SITE_DATA.mcpTools).toHaveLength(19);
+    expect(INQUEST_SITE_DATA.mcpTools).toHaveLength(21);
     for (const tool of INQUEST_SITE_DATA.mcpTools) {
       expect(llmsFull, `llms-full.txt missing MCP tool ${tool.name}`).toContain(tool.name);
     }

@@ -31,6 +31,6 @@ features:
     details: 实时预览带 WCAG 护栏的主题预设，对比原始样式，并一键复制验证后的 :root CSS 变量。
     link: /zh-cn/docs/workflows/theme-sandbox
   - title: 本地回环 MCP 与 Agent 技能
-    details: 开源 MIT 协议 v3 透明中继服务，通过 127.0.0.1 stdio MCP 为编程 Agent 提供 19 个浏览器审查工具。
+    details: 开源 MIT 协议 v3 透明中继服务，通过 127.0.0.1 stdio MCP 为编程 Agent 提供 21 个浏览器审查工具。
     link: /zh-cn/docs/mcp
 ---

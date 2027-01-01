@@ -23,7 +23,7 @@ const INQUEST_APP_ICON_SVG = [
 const INQUEST_APP_ICON_DATA_URI = `data:image/svg+xml;base64,${Buffer.from(INQUEST_APP_ICON_SVG, 'utf8').toString('base64')}`;
 
 const SERVER_INSTRUCTIONS =
-  'Inquest inspects live Chrome tabs (not headless). Start with inquest_list_tabs or inquest_run before edits. Re-verify UI edits with inquest_run({ showOverlay: false }). Omit selector in inquest_probe_element for pinned Probe elements. inquest_capture_viewport never steals focus (on TAB_NOT_ACTIVE, ask the user to activate the tab). Clear temporary overlays with inquest_clear_overlay. Never read, print, or commit ~/.inquest/mcp-bridge.json tokens.';
+  'Inquest inspects live Chrome tabs. Use inquest_list_tabs, inquest_open_tab (background Inquest Tab Group), or inquest_run before edits; re-verify with inquest_run({ showOverlay: false }). Omit selector in inquest_probe_element for pinned Probe elements. Never steal focus on TAB_NOT_ACTIVE (enable Dedicated Background Window in Options #mcp or ask user). Clean up with inquest_clear_overlay and inquest_close_tab. Never read/print ~/.inquest/mcp-bridge.json tokens.';
 
 const RELAY_ERROR_HINTS: Record<RelayErrorCode, string> = {
   EXTENSION_NOT_CONNECTED:

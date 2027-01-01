@@ -9,6 +9,51 @@
     }
   },
   {
+    "name": "inquest_open_tab",
+    "description": "Open or reuse an authorized inspectable tab in the background inside the Inquest Tab Group (or optional dedicated unfocused window) without stealing focus.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reuseExisting": {
+          "default": true,
+          "type": "boolean"
+        },
+        "reload": {
+          "default": false,
+          "type": "boolean"
+        },
+        "waitUntilLoaded": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": ["url", "reuseExisting", "reload", "waitUntilLoaded"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "inquest_close_tab",
+    "description": "Close a single Inquest-managed tab by tabId or all tabs currently managed inside the Inquest Tab Group (never closes user-opened tabs).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tabId": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "allManaged": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
     "name": "inquest_get_page_state",
     "description": "Read cached Inquest state for a tab (probe, verdict summary, dossier readiness, design spec summary, review notes summary, SEO/GEO summaries, theme preview, optional AI critique).",
     "inputSchema": {

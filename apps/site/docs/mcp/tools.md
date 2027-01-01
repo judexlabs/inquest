@@ -1,6 +1,6 @@
 ---
 title: MCP Tools Reference
-description: Complete schema reference for all 19 inquest_* MCP tools exposed by @judexlabs/inquest-mcp, including parameters, defaults, returns, and page impact.
+description: Complete schema reference for all 21 inquest_* MCP tools exposed by @judexlabs/inquest-mcp, including parameters, defaults, returns, and page impact.
 ---
 
 `@judexlabs/inquest-mcp` registers **<UpstreamCount source="inquest-mcp" metric="mcpTools" />** `inquest_*` tools over stdio MCP. Every tool returns human-readable Markdown, structured JSON, or both (controlled by `format` where supported). On errors, tools return `isError: true` with `[McpErrorCode] <message>` and actionable remediation guidance.
@@ -14,6 +14,8 @@ All <UpstreamCount source="inquest-mcp" metric="mcpTools" /> tools target **Goog
 | Tool | Timeout | Page Impact |
 | --- | --- | --- |
 | [`inquest_list_tabs`](#inquest_list_tabs) | `15s` | Read-only |
+| [`inquest_open_tab`](#inquest_open_tab) | `30s` | Opens background tab in `Inquest` Tab Group (`active: false`) |
+| [`inquest_close_tab`](#inquest_close_tab) | `15s` | Closes Inquest-managed tab(s) only |
 | [`inquest_get_page_state`](#inquest_get_page_state) | `15s` | Read-only |
 | [`inquest_run`](#inquest_run) | `30s` | Draws overlay when `showOverlay: true` |
 | [`inquest_get_dossier`](#inquest_get_dossier) | `15s` | Read-only |
@@ -35,7 +37,7 @@ All <UpstreamCount source="inquest-mcp" metric="mcpTools" /> tools target **Goog
 
 ## Shared Parameters
 
-- **`tabId`** (`number`, optional): Positive integer identifying a target tab from `inquest_list_tabs`. Omit to target the active authorized tab.
+- **`tabId`** (`number`, optional): Positive integer identifying a target tab from `inquest_list_tabs`. Omit to target the active authorized tab first, then the most recently used authorized tab inside the `Inquest` Tab Group, then the single global authorized tab fallback.
 - **`format`** (`'json' | 'markdown' | 'both'`, default `'both'`): Controls whether the tool returns Markdown text, raw JSON text (with `structuredContent`), or both.
 
 ---
@@ -45,9 +47,38 @@ All <UpstreamCount source="inquest-mcp" metric="mcpTools" /> tools target **Goog
 List authorized inspectable browser tabs (`localhost`, `127.0.0.1`, `[::1]`, and explicitly allowlisted origins).
 
 - **Parameters:** None (`{}`).
-- **Return shape:** Array of `McpTabSummary` entries (`tabId`, `windowId`, `url`, `title`, `active`, `origin`, `source: 'localhost' | 'allowlist'`), wrapped in `structuredContent: { tabs }`.
+- **Return shape:** Array of `McpTabSummary` entries (`tabId`, `windowId`, `url`, `title`, `active`, `origin`, `source: 'localhost' | 'allowlist'`, optional `groupId`, optional `inquestManaged`), wrapped in `structuredContent: { tabs }`.
 - **Page impact:** Read-only.
 - **Usage guidance:** Call first when connecting to a session, after pairing, or whenever `TAB_NOT_FOUND` or `AMBIGUOUS_TARGET_TAB` occurs.
+
+---
+
+## `inquest_open_tab`
+
+Open or reuse an authorized inspectable tab in the background inside the dedicated `Inquest` Tab Group (or optional dedicated unfocused window when configured in Options `#mcp`) without stealing focus.
+
+- **Parameters:**
+  - `url` (`string`, required) — Exact `http://` or `https://` URL on `localhost` or an allowlisted origin (credentials and restricted schemes are rejected).
+  - `reuseExisting` (`boolean`, default `true`) — Reuse an existing managed tab with the same normalized URL inside the active workspace mode.
+  - `reload` (`boolean`, default `false`) — Reload a reused managed tab in the background.
+  - `waitUntilLoaded` (`boolean`, default `true`) — Wait up to `12s` for `status: 'complete'` and re-verify the final URL origin.
+- **Return shape:** `{ tab: McpTabSummary, reused: boolean, reloaded: boolean, loaded: boolean, workspaceMode: 'current-window-group' | 'dedicated-window' }`.
+- **Page impact:** Opens or reuses a background tab (`active: false`). Never moves user-opened tabs into the group.
+- **Usage guidance:** Use when you need a clean inspection target without disrupting the user's current tab.
+
+---
+
+## `inquest_close_tab`
+
+Close a single Inquest-managed tab by `tabId` or all tabs currently managed inside the `Inquest` Tab Group.
+
+- **Parameters:**
+  - `tabId` (`number`, optional) — Close a specific Inquest-managed tab.
+  - `allManaged` (`boolean`, optional) — Pass `true` to close every tab still owned by the `Inquest` Tab Group.
+  - **Constraint:** Provide **exactly one** of `tabId` or `allManaged: true`.
+- **Return shape:** `{ closedTabIds: number[], remainingManagedCount: number }`.
+- **Page impact:** Closes managed tab(s) only. Refuses to close user-opened tabs (or tabs dragged out of the `Inquest` group).
+- **Usage guidance:** Call at the end of a session to tidy up tabs opened via `inquest_open_tab`.
 
 ---
 
@@ -124,7 +155,7 @@ Capture the visible viewport of an active authorized tab as a JPEG image.
   - `includeOverlays` (`boolean`, default `false`) — Hides Inquest overlays before capturing unless set to `true`.
 - **Return shape:** MCP image block (`mimeType: 'image/jpeg'`, base64 data) plus text metadata and `structuredContent: { mimeType, viewport, includeOverlays, resolvedTab }`.
 - **Page impact:** Read-only (temporarily hides overlays when `includeOverlays: false`).
-- **Usage guidance:** Use only when visual judgment requires pixels. The target tab must already be active in its Chrome window; if it returns `TAB_NOT_ACTIVE`, ask the user to focus that tab rather than trying to steal focus.
+- **Usage guidance:** Use only when visual judgment requires pixels. The target tab must already be active in its Chrome window, unless it is an Inquest-managed tab inside an unfocused, unminimized Dedicated Background Window enabled in Options `#mcp` (requires granting the optional `<all_urls>` background capture permission in Options `#mcp`). If it returns `TAB_NOT_ACTIVE`, ask the user to focus that tab or enable Dedicated Background Window mode rather than trying to steal focus.
 
 ---
 

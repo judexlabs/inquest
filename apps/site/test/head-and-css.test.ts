@@ -334,7 +334,7 @@ describe('normalizeVitepressMarkdown', () => {
     expect(outsideFences).toContain('22 rules');
     expect(outsideFences).toContain('15 SEO');
     expect(outsideFences).toContain('15 GEO');
-    expect(outsideFences).toContain('19 MCP tools');
+    expect(outsideFences).toContain('21 MCP tools');
     expect(outsideFences).toContain('16 errors');
     expect(outsideFences).toContain('`Veto`');
     expect(outsideFences).toContain('### Popup');
@@ -361,7 +361,7 @@ describe('normalizeVitepressMarkdown', () => {
     expect(output).toContain('(/zh-cn/docs/rules/slop#');
   });
 
-  it('covers all 22 rules and all 19 MCP tools in emitted llms-full.txt and emits 46 sitemap URLs', async () => {
+  it('covers all 22 rules and all 21 MCP tools in emitted llms-full.txt and emits 46 sitemap URLs', async () => {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'inquest-vp-endpoints-'));
     try {
       const siteRoot = path.join(tmpDir, 'site');
@@ -406,7 +406,7 @@ describe('normalizeVitepressMarkdown', () => {
       for (const rule of INQUEST_SITE_DATA.rules) {
         expect(llmsFull).toContain(rule.id);
       }
-      expect(INQUEST_SITE_DATA.mcpTools).toHaveLength(19);
+      expect(INQUEST_SITE_DATA.mcpTools).toHaveLength(21);
       for (const tool of INQUEST_SITE_DATA.mcpTools) {
         expect(llmsFull).toContain(tool.name);
       }

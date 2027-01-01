@@ -1,6 +1,6 @@
 ---
 title: MCP 工具参考
-description: "@judexlabs/inquest-mcp 暴露的全部 19 个 inquest_* MCP 工具的完整 Schema 参考，涵盖参数、默认值、返回值结构与页面影响。"
+description: "@judexlabs/inquest-mcp 暴露的全部 21 个 inquest_* MCP 工具的完整 Schema 参考，涵盖参数、默认值、返回值结构与页面影响。"
 ---
 
 `@judexlabs/inquest-mcp` 通过 stdio MCP 注册了 **<UpstreamCount source="inquest-mcp" metric="mcpTools" />** 个 `inquest_*` 工具。每个工具均支持返回可读的 Markdown、结构化 JSON 或两者兼有（在支持该参数的工具上通过 `format` 控制）。发生错误时，工具会返回 `isError: true`，附带 `[McpErrorCode] <message>` 以及可执行的修复指引。
@@ -14,6 +14,8 @@ description: "@judexlabs/inquest-mcp 暴露的全部 19 个 inquest_* MCP 工具
 | 工具 | 超时时间 | 页面影响 |
 | --- | --- | --- |
 | [`inquest_list_tabs`](#inquest_list_tabs) | `15s` | 只读 |
+| [`inquest_open_tab`](#inquest_open_tab) | `30s` | 在专属 `Inquest` 标签页组后台打开（`active: false`） |
+| [`inquest_close_tab`](#inquest_close_tab) | `15s` | 仅关闭 Inquest 托管标签页 |
 | [`inquest_get_page_state`](#inquest_get_page_state) | `15s` | 只读 |
 | [`inquest_run`](#inquest_run) | `30s` | 当 `showOverlay: true` 时绘制覆盖层 |
 | [`inquest_get_dossier`](#inquest_get_dossier) | `15s` | 只读 |
@@ -35,7 +37,7 @@ description: "@judexlabs/inquest-mcp 暴露的全部 19 个 inquest_* MCP 工具
 
 ## 公共参数
 
-- **`tabId`**（`number`，可选）：来自 `inquest_list_tabs` 的正整数标签页 ID。省略时默认针对当前活动的已授权标签页。
+- **`tabId`**（`number`，可选）：来自 `inquest_list_tabs` 的正整数标签页 ID。省略时依次匹配：当前活动的已授权标签页 → `Inquest` 标签页组内最近打开或使用的已授权托管标签页 → 全局唯一已授权标签页兜底。
 - **`format`**（`'json' | 'markdown' | 'both'`，默认 `'both'`）：控制返回格式——仅 Markdown 文本、纯 JSON 文本（附带 `structuredContent`），或两者同时返回。
 
 ---
@@ -45,9 +47,38 @@ description: "@judexlabs/inquest-mcp 暴露的全部 19 个 inquest_* MCP 工具
 列出所有已授权的可检查浏览器标签页（`localhost`、`127.0.0.1`、`[::1]` 以及显式加入白名单的来源）。
 
 - **参数：** 无（`{}`）。
-- **返回结构：** `McpTabSummary` 条目数组（包含 `tabId`、`windowId`、`url`、`title`、`active`、`origin`、`source: 'localhost' | 'allowlist'`），并包装在 `structuredContent: { tabs }` 中。
+- **返回结构：** `McpTabSummary` 条目数组（包含 `tabId`、`windowId`、`url`、`title`、`active`、`origin`、`source: 'localhost' | 'allowlist'`，以及可选的 `groupId` 与 `inquestManaged`），并包装在 `structuredContent: { tabs }` 中。
 - **页面影响：** 只读。
 - **使用建议：** 在建立会话连接、完成配对或遇到 `TAB_NOT_FOUND`、`AMBIGUOUS_TARGET_TAB` 时优先调用。
+
+---
+
+## `inquest_open_tab`
+
+在不抢占焦点的前提下，于专属 `Inquest` 标签页组（或在 Options `#mcp` 开启的可选独立非聚焦窗口）中后台打开或复用已授权的可检查标签页。
+
+- **参数：**
+  - `url`（`string`，必填）— `localhost` 或已授权来源上的精确 `http://` / `https://` URL（拒绝嵌入凭据与受限协议）。
+  - `reuseExisting`（`boolean`，默认 `true`）— 在当前工作区模式内复用规范化 URL 相同的托管标签页。
+  - `reload`（`boolean`，默认 `false`）— 在后台刷新被复用的托管标签页。
+  - `waitUntilLoaded`（`boolean`，默认 `true`）— 最多等待 `12s` 至 `status: 'complete'`，并复检最终 URL 来源。
+- **返回结构：** `{ tab: McpTabSummary, reused: boolean, reloaded: boolean, loaded: boolean, workspaceMode: 'current-window-group' | 'dedicated-window' }`。
+- **页面影响：** 仅在后台打开或复用标签页（`active: false`），绝不移动用户手动打开的标签页。
+- **使用建议：** 当需要干净的检查目标且不想打断用户当前浏览标签页时调用。
+
+---
+
+## `inquest_close_tab`
+
+按 `tabId` 关闭单个 Inquest 托管标签页，或一次性关闭当前 `Inquest` 标签页组内托管的全部标签页。
+
+- **参数：**
+  - `tabId`（`number`，可选）— 关闭指定的单个托管标签页。
+  - `allManaged`（`boolean`，可选）— 传入 `true` 关闭仍归属 `Inquest` 标签页组的全部托管标签页。
+  - **约束：** `tabId` 与 `allManaged: true` 必须**二选一且仅提供其一**。
+- **返回结构：** `{ closedTabIds: number[], remainingManagedCount: number }`。
+- **页面影响：** 仅关闭托管标签页。拒绝关闭用户手动打开的标签页（或已被用户拖出 `Inquest` 组的标签页）。
+- **使用建议：** 在会话结束时清理通过 `inquest_open_tab` 打开的临时标签页。
 
 ---
 
@@ -124,7 +155,7 @@ description: "@judexlabs/inquest-mcp 暴露的全部 19 个 inquest_* MCP 工具
   - `includeOverlays`（`boolean`，默认 `false`）— 截图前默认隐藏 Inquest 覆盖层，除非显式设为 `true`。
 - **返回结构：** MCP 图像块（`mimeType: 'image/jpeg'`、base64 数据），附带文本元信息及 `structuredContent: { mimeType, viewport, includeOverlays, resolvedTab }`。
 - **页面影响：** 只读（当 `includeOverlays: false` 时仅在截图瞬间临时隐藏覆盖层）。
-- **使用建议：** 仅在视觉或审美判断确实需要像素画面时调用。目标标签页必须已在其 Chrome 窗口中处于活动状态；若返回 `TAB_NOT_ACTIVE`，请提示用户聚焦该标签页，切勿尝试抢占焦点。
+- **使用建议：** 仅在视觉或审美判断确实需要像素画面时调用。普通窗口中的目标标签页必须已处于活动状态；若在 Options `#mcp` 开启了“独立后台窗口”模式并授予可选的 `<all_urls>` 后台截图权限，且该独立窗口未聚焦、未最小化，则可后台截取托管标签页。若返回 `TAB_NOT_ACTIVE`，请提示用户聚焦该标签页或开启独立后台窗口模式，切勿尝试抢占焦点。
 
 ---
 

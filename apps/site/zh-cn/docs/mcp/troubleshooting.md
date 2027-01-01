@@ -24,7 +24,7 @@ Inquest 扩展、本地回环 MCP Bridge 以及以下排查步骤均面向 **Goo
 | `NO_AUTHORIZED_TAB` | 当前没有已打开的授权可检查标签页 | 打开一个 `localhost` 标签页，或在 Inquest Popup、Side Panel、Options `#mcp` 中将目标来源加入白名单。 |
 | `AMBIGUOUS_TARGET_TAB` | 存在多个已授权标签页且当前活动标签页未获授权 | 从返回的候选列表（或 `inquest_list_tabs`）中选择一个 `tabId` 并显式传入。 |
 | `TAB_NOT_FOUND` | 传入的 `tabId` 已被关闭或不存在 | 调用 `inquest_list_tabs` 获取有效的 `tabId`。 |
-| `TAB_NOT_ACTIVE` | `inquest_capture_viewport` 指向了后台非活动标签页 | 请用户在 Chrome 中点击激活该标签页（Inquest 绝不抢占焦点）后再重试。 |
+| `TAB_NOT_ACTIVE` | `inquest_capture_viewport` 指向了后台非活动标签页（或已聚焦/已最小化的独立窗口） | 请用户在 Chrome 中点击激活该标签页，或在 Inquest Options `#mcp` 中开启“独立后台窗口”模式（授予可选的 `<all_urls>` 后台截图权限并保持窗口未最小化）后再重试。 |
 | `ELEMENT_NOT_FOUND` | 显式传入的 `selector` 未匹配到任何可见的非覆盖层元素 | 调用 `inquest_get_dossier` 或 `inquest_run` 核对实时选择器，或确认当前页面的路由与弹窗状态。 |
 | `NO_PINNED_PROBE` | 当前没有固定任何元素，或 HMR 替换了原固定节点 | 向 `inquest_probe_element` 传入显式 `selector`，或请用户在 Probe 中重新固定该元素。 |
 | `INJECTION_FAILED` | 内容脚本无法注入目标标签页 | 在 Google Chrome 中刷新目标标签页后重试。 |

@@ -42,5 +42,5 @@ description: 配置可选的自备密钥（BYOK）OpenAI 兼容接口以获取�
 
 ## 相关指南
 
-- [安全与权限](/zh-cn/docs/security-and-permissions) — 查看完整数据流向与全部 8 项 MV3 权限说明。
+- [安全与权限](/zh-cn/docs/security-and-permissions) — 查看完整数据流向与全部 10 项 MV3 权限说明。
 - [审计](/zh-cn/docs/workflows/audit) — 无需配置任何外部 API 即可使用全部确定性规则。

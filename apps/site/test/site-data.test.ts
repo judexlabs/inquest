@@ -23,9 +23,9 @@ function readNumericConst(source: string, name: string): number {
 }
 
 describe('INQUEST_SITE_DATA', () => {
-  it('wires mcpVersion and all 19 mcpTools directly from packages/mcp', () => {
+  it('wires mcpVersion and all 21 mcpTools directly from packages/mcp', () => {
     expect(INQUEST_SITE_DATA.mcpVersion).toBe(mcpPackageJson.version);
-    expect(INQUEST_SITE_DATA.mcpTools).toHaveLength(19);
+    expect(INQUEST_SITE_DATA.mcpTools).toHaveLength(21);
 
     const actualNames = INQUEST_SITE_DATA.mcpTools.map((tool) => tool.name).toSorted();
     const expectedNames = bootstrapToolsJson.map((tool) => tool.name).toSorted();

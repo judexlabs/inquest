@@ -69,4 +69,4 @@ Inquest 扩展基于 Manifest V3，面向 **Google Chrome** 构建。
 
 - 在[安装说明](/zh-cn/docs/installation)中查看线上版本与最新提交版本说明。
 - 按照[快速开始](/zh-cn/docs/quick-start)在 `localhost` 上完成首次审计闭环。
-- 在[安全与权限](/zh-cn/docs/security-and-permissions)中了解全部 8 项数据披露、8 项权限与 3 项数据使用承诺。
+- 在[安全与权限](/zh-cn/docs/security-and-permissions)中了解全部 8 项数据披露、10 项权限与 3 项数据使用承诺。

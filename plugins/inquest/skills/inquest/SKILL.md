@@ -17,6 +17,8 @@ Inquest connects over a local **Protocol v3 standard MCP JSON-RPC 2.0 transparen
 | Tool                           | Purpose                                                                           | Page Impact                                            |
 | ------------------------------ | --------------------------------------------------------------------------------- | ------------------------------------------------------ |
 | `inquest_list_tabs`            | List authorized inspectable tabs (`localhost` + allowlisted origins)              | Read-only                                              |
+| `inquest_open_tab`             | Open or reuse an authorized background tab in the `Inquest` Tab Group             | Opens background tab (`active: false`)                 |
+| `inquest_close_tab`            | Close one or all Inquest-managed tabs (never closes user-opened tabs)             | Closes managed tab(s) only                             |
 | `inquest_get_page_state`       | Read cached verdict, dossier, Design Spec, Review Notes, Probe, theme, AI status  | Read-only                                              |
 | `inquest_run`                  | Run deterministic layout, visual, contrast, design-drift, and slop audit          | Overlay if `showOverlay: true`                         |
 | `inquest_get_dossier`          | Extract `PageDossier` palette, `:root` tokens, typography, and regions            | Read-only                                              |
@@ -53,7 +55,7 @@ Read the matching reference file before running multi-step flows:
 ## Mandatory Guardrails
 
 1. **Silent re-verification:** After editing UI code, pass `showOverlay: false` to `inquest_run` (optionally with `includeDiff: true` and `includeSourceHints: true`) unless the user explicitly asks to see annotations on the page. This avoids interrupting the user or stopping an active Probe session.
-2. **Never steal focus:** `inquest_capture_viewport` only captures the currently active tab in its window. If you receive `TAB_NOT_ACTIVE`, ask the user to activate that tab and retry.
+2. **Never steal focus:** Use `inquest_open_tab` to open background inspection tabs inside the dedicated `Inquest` Tab Group (`active: false`). `inquest_capture_viewport` only captures active tabs (or background managed tabs inside an unfocused, unminimized Dedicated Background Window when enabled in Options `#mcp`). If you receive `TAB_NOT_ACTIVE`, ask the user to activate that tab or enable Dedicated Background Window mode and retry.
 3. **Preserve Review Notes on cleanup:** Call `inquest_clear_overlay` (which defaults `clearNotes: false`) or `inquest_restore_theme` at the end of exploratory work unless the user asks to leave overlays visible or explicitly remove Review Notes.
 4. **Protect credentials:** Never read, print, log, or commit the pairing token stored in `~/.inquest/mcp-bridge.json`, and do not edit `~/.gemini/config/config.json`.
 5. **Do not retry `PRO_REQUIRED`:** If a tool returns `PRO_REQUIRED`, stop retrying automatically. Report the feature, reason, and upgrade URL to the user and wait until they sign in or upgrade in the Inquest extension before calling that tool again.

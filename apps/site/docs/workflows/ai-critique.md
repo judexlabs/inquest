@@ -42,5 +42,5 @@ Before running AI Critique on internal dashboards, authenticated customer views,
 
 ## Related Guides
 
-- [Security & Permissions](/docs/security-and-permissions) — Review full data flow and all 8 MV3 permissions.
+- [Security & Permissions](/docs/security-and-permissions) — Review full data flow and all 10 MV3 permissions.
 - [Audit](/docs/workflows/audit) — Use deterministic rules without configuring any external API.

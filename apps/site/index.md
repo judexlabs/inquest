@@ -31,6 +31,6 @@ features:
     details: Preview WCAG-guarded theme presets live, compare against original styles, and copy verified :root CSS custom properties.
     link: /docs/workflows/theme-sandbox
   - title: Loopback MCP &amp; Agent Skill
-    details: Open MIT Protocol v3 transparent relay connecting coding agents over 127.0.0.1 stdio MCP to 19 browser inspection tools.
+    details: Open MIT Protocol v3 transparent relay connecting coding agents over 127.0.0.1 stdio MCP to 21 browser inspection tools.
     link: /docs/mcp
 ---

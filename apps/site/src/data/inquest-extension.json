@@ -339,6 +339,14 @@
       "name": "inquest_clear_overlay"
     },
     {
+      "description": "Close a single Inquest-managed tab by tabId or all tabs currently managed inside the Inquest Tab Group (never closes user-opened tabs).",
+      "inputKeys": [
+        "allManaged",
+        "tabId"
+      ],
+      "name": "inquest_close_tab"
+    },
+    {
       "description": "Scroll to and highlight a single findingId or CSS selector on the target tab (provide exactly one).",
       "inputKeys": [
         "findingId",
@@ -416,6 +424,16 @@
       "description": "List authorized inspectable browser tabs (localhost and allowlisted origins).",
       "inputKeys": [],
       "name": "inquest_list_tabs"
+    },
+    {
+      "description": "Open or reuse an authorized inspectable tab in the background inside the Inquest Tab Group (or optional dedicated unfocused window) without stealing focus.",
+      "inputKeys": [
+        "reload",
+        "reuseExisting",
+        "url",
+        "waitUntilLoaded"
+      ],
+      "name": "inquest_open_tab"
     },
     {
       "description": "Preview a presetId, partial WCAG-guarded theme patch, or toggle comparingOriginal on a tab and return :root CSS.",
@@ -521,8 +539,13 @@
       "type": "permissions"
     },
     {
-      "justification": "Reads the active tab's URL and title to determine whether the page is inspectable (skipping restricted browser/store URLs), updates panel context when switching tabs, captures the visible tab screenshot only when explicitly requested for optional AI critique or a paired local Agent, and handles optional account sign-in handoff, optional Google Search Console OAuth callback handoff on id.judexlabs.com, and checkout completion detection.",
+      "justification": "Reads the active tab's URL and title to determine whether the page is inspectable (skipping restricted browser/store URLs), updates panel context when switching tabs, opens and closes Inquest-managed background inspection tabs for a paired local Agent without stealing focus, captures the visible tab screenshot only when explicitly requested for optional AI critique or a paired local Agent, and handles optional account sign-in handoff, optional Google Search Console OAuth callback handoff on id.judexlabs.com, and checkout completion detection.",
       "permission": "tabs",
+      "type": "permissions"
+    },
+    {
+      "justification": "Organizes background inspection tabs opened by a paired local coding Agent into a dedicated Inquest Tab Group so automated audits remain visually separated from your own tabs without stealing focus.",
+      "permission": "tabGroups",
       "type": "permissions"
     },
     {
@@ -554,10 +577,15 @@
       "justification": "Allows developers to audit, probe, highlight, and preview theme adjustments on any HTTPS website they open directly from the persistent Side Panel, to send optional BYOK AI critique requests to the HTTPS endpoint configured by the user, and, after the user connects Google Search Console, to fetch read-only search and indexing data directly from googleapis.com and searchconsole.googleapis.com.",
       "permission": "https://*/*",
       "type": "host_permissions"
+    },
+    {
+      "justification": "Optional on-demand host permission requested only when the user opts into background viewport screenshots for the Dedicated Background Window MCP workspace, because Chrome's captureVisibleTab API requires either <all_urls> or a per-tab activeTab click gesture. Never requested at install time.",
+      "permission": "<all_urls>",
+      "type": "optional_host_permissions"
     }
   ],
   "productId": "inquest",
-  "releasedAt": "2026-12-27",
+  "releasedAt": "2027-01-01",
   "ruleGroups": [
     "hard-defects",
     "visual-order",

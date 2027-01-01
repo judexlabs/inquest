@@ -69,4 +69,4 @@ The Inquest extension targets **Google Chrome** using Manifest V3.
 
 - Check installation versions and browser support in [Installation](/docs/installation).
 - Run your first audit loop on `localhost` in [Quick Start](/docs/quick-start).
-- Review all 8 data disclosures, 8 permissions, and 3 certifications in [Security & Permissions](/docs/security-and-permissions).
+- Review all 8 data disclosures, 10 permissions, and 3 certifications in [Security & Permissions](/docs/security-and-permissions).
